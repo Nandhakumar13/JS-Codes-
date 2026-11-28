@@ -1428,7 +1428,7 @@ function findThePair02(arr1,arr2,x){
       minDiff = diff;
       closestPair = [arr1[left],arr2[right]];
     }
-    
+
     if(sum < x){
       left++;
     }else if( sum > x){
@@ -1441,4 +1441,44 @@ function findThePair02(arr1,arr2,x){
   return closestPair;
 }
 // console.log("Find the pair closest pair from the sorted array",findThePair([1, 4, 5, 7],[10, 20, 30, 40],32) );
-console.log("Find the pair closest pair from the sorted array",findThePair02([1, 4, 5, 7],[10, 20, 30, 40],32) );
+// console.log("Find the pair closest pair from the sorted array",findThePair02([1, 4, 5, 7],[10, 20, 30, 40],32) );
+
+// Problem 50: Find the Triplet with the Closest Sum
+
+function findTripletClosestSum(arr,x){
+  let minVal = Infinity;
+  let pair = [];
+  let n = arr.length;
+  arr.sort((a,b) => a-b)
+
+  for(let i = 0; i < n-2;i++){
+    let left = i + 1;
+    let right = n - 1;
+    if(i > 0 && arr[i] == arr[i - 1]) continue;
+    while(left < right){
+      let sum = arr[left]+arr[right]+arr[i];
+      let diff = Math.abs(x - sum);
+      if(diff < minVal){
+        minVal = diff;
+        pair = [arr[left], arr[right],arr[i]];
+      }
+      
+      if(sum < x){
+        left++;
+      }
+      else if(sum > x){
+        right--;
+      }
+      else{
+        return [arr[left], arr[right], arr[i]];
+      }
+    }
+  }
+
+  return pair;
+
+}
+
+console.log("Find Triplet closest sum", findTripletClosestSum([5, 2, 7, 1, 9],15))
+console.log("Find Triplet closest sum", findTripletClosestSum([-1, 2, 1, -4],1))
+
