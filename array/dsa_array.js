@@ -1363,4 +1363,52 @@ function threeWayPartitioning(arr,k){
   return res;
 }
 
-console.log("three way partioning", threeWayPartitioning([9, 12, 3, 5, 14, 10, 10], 10));
+function threeWayPartitioning02(arr,k){
+  let low = 0;
+  let mid = 0;
+  let high = arr.length - 1;
+
+  while(mid <= high){
+    if(arr[mid] < k){
+      [arr[mid], arr[low]] = [arr[low],arr[mid]];
+      low++;
+      mid++;
+    }
+    else if(arr[mid] > k){
+      [arr[mid], arr[high]] = [arr[high],arr[mid]];
+      high--;
+    }else {
+      mid++;
+    }
+  }
+  return arr;
+}
+
+// console.log("three way partioning", threeWayPartitioning([9, 12, 3, 5, 14, 10, 10], 10));
+// console.log("three way partioning", threeWayPartitioning02([9, 12, 3, 5, 14, 10, 10], 10));
+
+
+// 49. Find the closest pair from two sorted arrays.
+
+// brute force approach
+function findThePair(arr1,arr2,x){
+  let map = new Map();
+  let closestPair = [];
+  let minDiff = Infinity;
+
+  for(let i = 0; i < arr1.length; i++){
+    for(let j = 0; j < arr2.length; j++){
+        let sum = arr1[i]+arr2[j];
+        let diff = Math.abs(x - sum);
+
+        if(diff < minDiff){
+          minDiff = diff;
+          closestPair = [arr1[i], arr2[j]];
+        }
+    }
+  }
+
+  return closestPair;
+}
+
+console.log("Find the pair closest pair from the sorted array",findThePair([1, 4, 5, 7],[10, 20, 30, 40],32) );
