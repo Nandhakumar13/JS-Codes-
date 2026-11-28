@@ -1411,4 +1411,34 @@ function findThePair(arr1,arr2,x){
   return closestPair;
 }
 
-console.log("Find the pair closest pair from the sorted array",findThePair([1, 4, 5, 7],[10, 20, 30, 40],32) );
+// optimized approach
+
+function findThePair02(arr1,arr2,x){
+  let left = 0;
+  let right = arr2.length - 1;
+
+  let closestPair = [];
+  let minDiff = Infinity;
+
+  while(left < arr1.length && right >=0 ){
+    let sum = arr1[left] + arr2[right];
+    let diff = Math.abs(x - sum);
+
+    if(diff < minDiff){
+      minDiff = diff;
+      closestPair = [arr1[left],arr2[right]];
+    }
+    
+    if(sum < x){
+      left++;
+    }else if( sum > x){
+       right--;
+    }else{
+      return [arr1[left], arr2[right]];
+    }
+    
+  }
+  return closestPair;
+}
+// console.log("Find the pair closest pair from the sorted array",findThePair([1, 4, 5, 7],[10, 20, 30, 40],32) );
+console.log("Find the pair closest pair from the sorted array",findThePair02([1, 4, 5, 7],[10, 20, 30, 40],32) );
