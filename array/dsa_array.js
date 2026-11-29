@@ -1120,7 +1120,7 @@ function threeSum(arr, k) {
   let n = sortArr.length;
   let res = [];
 
-  for (let i = 0; i < n-2; i++) {
+  for (let i = 0; i < n - 2; i++) {
     let left = i + 1;
     let right = n - 1;
     while (left < right) {
@@ -1149,68 +1149,60 @@ function threeSum(arr, k) {
 
 // console.log("Three sum problem", threeSum([0, 1, 1, 2, -2], 0));
 
-
 // 44. Container With Most Water.
 
-
-function containerWithMostWater(arr){
+function containerWithMostWater(arr) {
   let maxArea = 0;
   let left = 0;
   let right = arr.length - 1;
 
-  while(left < right){
+  while (left < right) {
     let area = Math.min(arr[left], arr[right]) * (right - left);
-    maxArea = Math.max(area,maxArea);
+    maxArea = Math.max(area, maxArea);
 
-   
-
-    if(arr[left] == arr[right]){
+    if (arr[left] == arr[right]) {
       left++;
       right--;
-    }else if(arr[left] < arr[right]){
+    } else if (arr[left] < arr[right]) {
       left++;
-    }else{
+    } else {
       right--;
     }
-    
   }
 
   return maxArea;
 }
 
-
 // console.log("container with most water", containerWithMostWater([1,8,6,2,5,4,8,3,7]));
-
 
 // 45. Trapping Rain Water.
 
-function rainTrap(arr){
+function rainTrap(arr) {
   let n = arr.length;
   let preArr = [];
   let suffarr = [];
 
   preArr[0] = arr[0];
-  suffarr[n-1] = arr[n-1]
+  suffarr[n - 1] = arr[n - 1];
 
-  for(let i = 1;i < n; i++){
-     preArr[i] = Math.max(preArr[i-1], arr[i]) ;
+  for (let i = 1; i < n; i++) {
+    preArr[i] = Math.max(preArr[i - 1], arr[i]);
   }
 
-  for(let i = n-2; i >=0; i--){
-    suffarr[i] = Math.max(suffarr[i+1], arr[i]);
+  for (let i = n - 2; i >= 0; i--) {
+    suffarr[i] = Math.max(suffarr[i + 1], arr[i]);
   }
 
   let count = 0;
 
-  for(let i = 0; i < n; i++){
+  for (let i = 0; i < n; i++) {
     count += Math.min(preArr[i], suffarr[i]) - arr[i];
   }
 
-  console.log(preArr,suffarr,count);
+  console.log(preArr, suffarr, count);
 }
 
-
-function rainWaterTrap02(arr){
+function rainWaterTrap02(arr) {
   let left = 0;
   let right = arr.length - 1;
 
@@ -1219,15 +1211,15 @@ function rainWaterTrap02(arr){
 
   let water = 0;
 
-  while(left < right){
-    if(arr[left] < arr[right]){
-       leftMax = Math.max(leftMax, arr[left]);
-       water += leftMax - arr[left];
-       left++;
-    }else{
+  while (left < right) {
+    if (arr[left] < arr[right]) {
+      leftMax = Math.max(leftMax, arr[left]);
+      water += leftMax - arr[left];
+      left++;
+    } else {
       rightMax = Math.max(rightMax, arr[right]);
-       water += rightMax - arr[right];
-       right--;
+      water += rightMax - arr[right];
+      right--;
     }
   }
   return water;
@@ -1236,34 +1228,31 @@ function rainWaterTrap02(arr){
 // console.log("Rain trap problem", rainTrap([0,1,0,2,1,0,1,3,2,1,2,1]));
 // console.log("Rain trap problem 02", rainWaterTrap02([0,1,0,2,1,0,1,3,2,1,2,1]));
 
-
 // 46. Remove duplicates from a sorted array in-place.
 
-function removeDuplicateSortArr(arr){
+function removeDuplicateSortArr(arr) {
   let i = 0;
-  for(let j = 0; j < arr.length; j++){
-    if(arr[j] !== arr[j+1]){
-      [arr[i],arr[j]] = [arr[j], arr[i]];
+  for (let j = 0; j < arr.length; j++) {
+    if (arr[j] !== arr[j + 1]) {
+      [arr[i], arr[j]] = [arr[j], arr[i]];
       i++;
     }
   }
-  console.log(arr.splice(0,i));
-  return arr.splice(0,i);
-
+  console.log(arr.splice(0, i));
+  return arr.splice(0, i);
 }
 
 // console.log("remove duplicate from the sorted array", removeDuplicateSortArr([1,1,2]));
 
-
 // 47. Sort an array containing 0s, 1s and 2s.
 
-function sortingDuplicateArr(arr){
+function sortingDuplicateArr(arr) {
   let i = 0;
 
-  for(let j = 0; j < arr.length; j++){
-    if(arr[j] >= arr[j+1]){
-      console.log(arr[j],arr[i], arr[j+1]);
-      [arr[i],arr[j]] = [arr[j], arr[i]];
+  for (let j = 0; j < arr.length; j++) {
+    if (arr[j] >= arr[j + 1]) {
+      console.log(arr[j], arr[i], arr[j + 1]);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
       i++;
     }
   }
@@ -1273,70 +1262,65 @@ function sortingDuplicateArr(arr){
 
 // console.log("Sorting duplicate arrays", sortingDuplicateArr([2, 0, 2, 1, 1, 0]));
 
-
 // 47. Sort an array containing 0s, 1s and 2s.
 
-function sortArr012(arr){
+function sortArr012(arr) {
   let a = [];
   let b = [];
   let c = [];
 
-  for(let i = 0; i < arr.length; i++){
-    if(arr[i] == 0){
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] == 0) {
       a.push(i);
-    }
-    else if(arr[i] == 1){
+    } else if (arr[i] == 1) {
       b.push(i);
-    }else{
+    } else {
       c.push(i);
     }
   }
 
-  console.log(a,b,c);
+  console.log(a, b, c);
 
   let copyArr = structuredClone(arr);
 
   let index = 0;
-  for(const elem of a){
+  for (const elem of a) {
     arr[index] = copyArr[elem];
     index++;
   }
-  for(const elem of b){
+  for (const elem of b) {
     arr[index] = copyArr[elem];
     index++;
   }
-  for(const elem of c){
+  for (const elem of c) {
     arr[index] = copyArr[elem];
     index++;
   }
 
   console.log(arr);
-
 }
 
-function sortArr0122(arr){
-
-
+function sortArr0122(arr) {
   let count0 = 0;
   let count1 = 0;
   let count2 = 0;
-  let n= arr.length;
-  for(let i = 0; i < arr.length; i++){
-    if(arr[i] === 0) count0++;
-    else if(arr[i] === 1) count1++;
+  let n = arr.length;
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === 0) count0++;
+    else if (arr[i] === 1) count1++;
     else count2++;
   }
 
   let i = 0;
-  while(i<count0){
+  while (i < count0) {
     arr[i] = 0;
     i++;
   }
-  while(i < count0+count1){
+  while (i < count0 + count1) {
     arr[i] = 1;
     i++;
   }
-  while(i < count1+count0+count2){
+  while (i < count1 + count0 + count2) {
     arr[i] = 2;
     i++;
   }
@@ -1350,34 +1334,36 @@ function sortArr0122(arr){
 
 // 48. Three-way partitioning.
 
-function threeWayPartitioning(arr,k){
+function threeWayPartitioning(arr, k) {
   let n = arr.length;
-  let left=[], right =[], middle =[], res = [];
-  
-  for(const elem of arr){
-    if(elem < k) left.push(elem);
-    else if(elem > k) right.push(elem);
+  let left = [],
+    right = [],
+    middle = [],
+    res = [];
+
+  for (const elem of arr) {
+    if (elem < k) left.push(elem);
+    else if (elem > k) right.push(elem);
     else middle.push(elem);
   }
-  res = [...left,...middle,...right];
+  res = [...left, ...middle, ...right];
   return res;
 }
 
-function threeWayPartitioning02(arr,k){
+function threeWayPartitioning02(arr, k) {
   let low = 0;
   let mid = 0;
   let high = arr.length - 1;
 
-  while(mid <= high){
-    if(arr[mid] < k){
-      [arr[mid], arr[low]] = [arr[low],arr[mid]];
+  while (mid <= high) {
+    if (arr[mid] < k) {
+      [arr[mid], arr[low]] = [arr[low], arr[mid]];
       low++;
       mid++;
-    }
-    else if(arr[mid] > k){
-      [arr[mid], arr[high]] = [arr[high],arr[mid]];
+    } else if (arr[mid] > k) {
+      [arr[mid], arr[high]] = [arr[high], arr[mid]];
       high--;
-    }else {
+    } else {
       mid++;
     }
   }
@@ -1387,24 +1373,23 @@ function threeWayPartitioning02(arr,k){
 // console.log("three way partioning", threeWayPartitioning([9, 12, 3, 5, 14, 10, 10], 10));
 // console.log("three way partioning", threeWayPartitioning02([9, 12, 3, 5, 14, 10, 10], 10));
 
-
 // 49. Find the closest pair from two sorted arrays.
 
 // brute force approach
-function findThePair(arr1,arr2,x){
+function findThePair(arr1, arr2, x) {
   let map = new Map();
   let closestPair = [];
   let minDiff = Infinity;
 
-  for(let i = 0; i < arr1.length; i++){
-    for(let j = 0; j < arr2.length; j++){
-        let sum = arr1[i]+arr2[j];
-        let diff = Math.abs(x - sum);
+  for (let i = 0; i < arr1.length; i++) {
+    for (let j = 0; j < arr2.length; j++) {
+      let sum = arr1[i] + arr2[j];
+      let diff = Math.abs(x - sum);
 
-        if(diff < minDiff){
-          minDiff = diff;
-          closestPair = [arr1[i], arr2[j]];
-        }
+      if (diff < minDiff) {
+        minDiff = diff;
+        closestPair = [arr1[i], arr2[j]];
+      }
     }
   }
 
@@ -1413,30 +1398,29 @@ function findThePair(arr1,arr2,x){
 
 // optimized approach
 
-function findThePair02(arr1,arr2,x){
+function findThePair02(arr1, arr2, x) {
   let left = 0;
   let right = arr2.length - 1;
 
   let closestPair = [];
   let minDiff = Infinity;
 
-  while(left < arr1.length && right >=0 ){
+  while (left < arr1.length && right >= 0) {
     let sum = arr1[left] + arr2[right];
     let diff = Math.abs(x - sum);
 
-    if(diff < minDiff){
+    if (diff < minDiff) {
       minDiff = diff;
-      closestPair = [arr1[left],arr2[right]];
+      closestPair = [arr1[left], arr2[right]];
     }
 
-    if(sum < x){
+    if (sum < x) {
       left++;
-    }else if( sum > x){
-       right--;
-    }else{
+    } else if (sum > x) {
+      right--;
+    } else {
       return [arr1[left], arr2[right]];
     }
-    
   }
   return closestPair;
 }
@@ -1445,40 +1429,60 @@ function findThePair02(arr1,arr2,x){
 
 // Problem 50: Find the Triplet with the Closest Sum
 
-function findTripletClosestSum(arr,x){
+function findTripletClosestSum(arr, x) {
   let minVal = Infinity;
   let pair = [];
   let n = arr.length;
-  arr.sort((a,b) => a-b)
+  arr.sort((a, b) => a - b);
 
-  for(let i = 0; i < n-2;i++){
+  for (let i = 0; i < n - 2; i++) {
     let left = i + 1;
     let right = n - 1;
-    if(i > 0 && arr[i] == arr[i - 1]) continue;
-    while(left < right){
-      let sum = arr[left]+arr[right]+arr[i];
+    if (i > 0 && arr[i] == arr[i - 1]) continue;
+    while (left < right) {
+      let sum = arr[left] + arr[right] + arr[i];
       let diff = Math.abs(x - sum);
-      if(diff < minVal){
+      if (diff < minVal) {
         minVal = diff;
-        pair = [arr[left], arr[right],arr[i]];
+        pair = [arr[left], arr[right], arr[i]];
       }
-      
-      if(sum < x){
+
+      if (sum < x) {
         left++;
-      }
-      else if(sum > x){
+      } else if (sum > x) {
         right--;
-      }
-      else{
+      } else {
         return [arr[left], arr[right], arr[i]];
       }
     }
   }
 
   return pair;
-
 }
 
-console.log("Find Triplet closest sum", findTripletClosestSum([5, 2, 7, 1, 9],15))
-console.log("Find Triplet closest sum", findTripletClosestSum([-1, 2, 1, -4],1))
+// console.log("Find Triplet closest sum", findTripletClosestSum([5, 2, 7, 1, 9],15))
+// console.log("Find Triplet closest sum", findTripletClosestSum([-1, 2, 1, -4],1))
 
+// 51. Maximum sum subarray of size K.
+
+function maxSumSubArr(arr, k) {
+  let n = arr.length;
+  let sum = 0;
+  for (let i = 0; i < k; i++) {
+    sum += arr[i];
+  }
+
+  let maxSum = sum;
+
+  for (let i = k; i < n; i++) {
+    sum += arr[i] - arr[i - k];
+    maxSum = Math.max(maxSum, sum);
+  }
+
+  return maxSum;
+}
+
+console.log(
+  "Max sum subarray",
+  maxSumSubArr([4, 2, 1, 7, 8, 1, 2, 8, 1, 0], 3),
+);
