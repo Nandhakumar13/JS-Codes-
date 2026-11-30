@@ -1552,4 +1552,36 @@ function maxConsOne(arr){
   return maxCount;
 }
 
-console.log("Max length consecutive ones in the array", maxConsOne([1, 1, 0, 1, 1, 1]));
+// console.log("Max length consecutive ones in the array", maxConsOne([1, 1, 0, 1, 1, 1]));
+
+
+// 55. Maximum consecutive ones III.
+
+function maxConOneFlip(arr,k){
+  let flipCount = k;
+  let count = 0;
+  let maxCount = 0;
+
+  // let j = 0;
+  for(let i = 0; i < arr.length;i++){
+    if(arr[i] == 0 && flipCount !==0){
+      count++;
+      flipCount--;
+      maxCount = Math.max(count,maxCount);
+    }else if(arr[i] == 1){
+      count++;
+      maxCount = Math.max(count,maxCount);
+    }
+    else{
+      i = count-i;
+      count = 0;
+      flipCount = k;
+    }
+    
+  }
+
+  return maxCount;
+}
+
+// console.log("Maximum consecutive ones with allowed flip count of k", maxConOneFlip([0, 0, 0, 1],2));
+console.log("Maximum consecutive ones with allowed flip count of k", maxConOneFlip( [1, 0, 1, 1, 0, 1],1));
