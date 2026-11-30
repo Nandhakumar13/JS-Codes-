@@ -1507,4 +1507,29 @@ function minimumSum(arr,k){
   return minSum;
 }
 
-console.log("Minimum sum subarray of size k", minimumSum([4, 2, 1, 7, 8, 1, 2, 8, 1, 0],3));
+// console.log("Minimum sum subarray of size k", minimumSum([4, 2, 1, 7, 8, 1, 2, 8, 1, 0],3));
+
+// 53. Maximum average subarray of size K.
+
+function maxAvgSubArr(arr,k){
+  let n = arr.length;
+  let sum = 0;
+  let avg = 0;
+
+  for(let i = 0; i < k; i++){
+    sum += arr[i];
+  }
+
+  let maxAvg = sum/k;
+
+  for(let i = k; i < n; i++){
+    sum += arr[i] - arr[i-k];
+    avg = sum/k;
+    maxAvg = Math.max(maxAvg, avg);
+  }
+
+  return maxAvg;
+}
+
+
+console.log("Maximum average of subarray with size of k", maxAvgSubArr([1, 12, -5, -6, 50, 3],4));
