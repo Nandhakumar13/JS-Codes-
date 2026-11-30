@@ -1532,4 +1532,24 @@ function maxAvgSubArr(arr,k){
 }
 
 
-console.log("Maximum average of subarray with size of k", maxAvgSubArr([1, 12, -5, -6, 50, 3],4));
+// console.log("Maximum average of subarray with size of k", maxAvgSubArr([1, 12, -5, -6, 50, 3],4));
+
+// 54. Maximum consecutive ones.
+
+function maxConsOne(arr){
+  let count = 0;
+  let maxCount = 0;
+
+  for(const elem of arr){
+    if(elem == 1){
+      count++;
+      maxCount = Math.max(maxCount, count);
+    }else{
+      count = 0;
+    }
+  }
+
+  return maxCount;
+}
+
+console.log("Max length consecutive ones in the array", maxConsOne([1, 1, 0, 1, 1, 1]));
