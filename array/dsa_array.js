@@ -1482,7 +1482,29 @@ function maxSumSubArr(arr, k) {
   return maxSum;
 }
 
-console.log(
-  "Max sum subarray",
-  maxSumSubArr([4, 2, 1, 7, 8, 1, 2, 8, 1, 0], 3),
-);
+// console.log(
+//   "Max sum subarray",
+//   maxSumSubArr([4, 2, 1, 7, 8, 1, 2, 8, 1, 0], 3),
+// );
+
+
+// 52. Minimum sum subarray of size K.
+
+function minimumSum(arr,k){
+  let n = arr.length;
+  let sum = 0;
+  for(let i = 0; i<k; i++){
+      sum+=arr[i];
+  }
+
+  let minSum = sum;
+
+  for(let i = k; i < n; i++){
+    sum+= arr[i] - arr[i-k];
+    minSum = Math.min(sum,minSum);
+  }
+
+  return minSum;
+}
+
+console.log("Minimum sum subarray of size k", minimumSum([4, 2, 1, 7, 8, 1, 2, 8, 1, 0],3));
