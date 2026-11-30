@@ -1487,21 +1487,20 @@ function maxSumSubArr(arr, k) {
 //   maxSumSubArr([4, 2, 1, 7, 8, 1, 2, 8, 1, 0], 3),
 // );
 
-
 // 52. Minimum sum subarray of size K.
 
-function minimumSum(arr,k){
+function minimumSum(arr, k) {
   let n = arr.length;
   let sum = 0;
-  for(let i = 0; i<k; i++){
-      sum+=arr[i];
+  for (let i = 0; i < k; i++) {
+    sum += arr[i];
   }
 
   let minSum = sum;
 
-  for(let i = k; i < n; i++){
-    sum+= arr[i] - arr[i-k];
-    minSum = Math.min(sum,minSum);
+  for (let i = k; i < n; i++) {
+    sum += arr[i] - arr[i - k];
+    minSum = Math.min(sum, minSum);
   }
 
   return minSum;
@@ -1511,40 +1510,39 @@ function minimumSum(arr,k){
 
 // 53. Maximum average subarray of size K.
 
-function maxAvgSubArr(arr,k){
+function maxAvgSubArr(arr, k) {
   let n = arr.length;
   let sum = 0;
   let avg = 0;
 
-  for(let i = 0; i < k; i++){
+  for (let i = 0; i < k; i++) {
     sum += arr[i];
   }
 
-  let maxAvg = sum/k;
+  let maxAvg = sum / k;
 
-  for(let i = k; i < n; i++){
-    sum += arr[i] - arr[i-k];
-    avg = sum/k;
+  for (let i = k; i < n; i++) {
+    sum += arr[i] - arr[i - k];
+    avg = sum / k;
     maxAvg = Math.max(maxAvg, avg);
   }
 
   return maxAvg;
 }
 
-
 // console.log("Maximum average of subarray with size of k", maxAvgSubArr([1, 12, -5, -6, 50, 3],4));
 
 // 54. Maximum consecutive ones.
 
-function maxConsOne(arr){
+function maxConsOne(arr) {
   let count = 0;
   let maxCount = 0;
 
-  for(const elem of arr){
-    if(elem == 1){
+  for (const elem of arr) {
+    if (elem == 1) {
       count++;
       maxCount = Math.max(maxCount, count);
-    }else{
+    } else {
       count = 0;
     }
   }
@@ -1554,34 +1552,32 @@ function maxConsOne(arr){
 
 // console.log("Max length consecutive ones in the array", maxConsOne([1, 1, 0, 1, 1, 1]));
 
-
 // 55. Maximum consecutive ones III.
 
-function maxConOneFlip(arr,k){
-  let flipCount = k;
-  let count = 0;
+function maxConOneFlip(arr, k) {
   let maxCount = 0;
 
-  // let j = 0;
-  for(let i = 0; i < arr.length;i++){
-    if(arr[i] == 0 && flipCount !==0){
-      count++;
-      flipCount--;
-      maxCount = Math.max(count,maxCount);
-    }else if(arr[i] == 1){
-      count++;
-      maxCount = Math.max(count,maxCount);
+  let left = 0;
+  let zeroCount = 0;
+  let n = arr.length;
+
+  for (let right = 0; right < n; right++) {
+
+    if (arr[right] == 0) {
+      zeroCount++;
     }
-    else{
-      i = count-i;
-      count = 0;
-      flipCount = k;
+     while(zeroCount > k){
+       if(arr[left] ==0) {zeroCount--};
+        left++;
     }
-    
+    maxCount = Math.max(right-left+1, maxCount);
   }
 
   return maxCount;
 }
 
 // console.log("Maximum consecutive ones with allowed flip count of k", maxConOneFlip([0, 0, 0, 1],2));
-console.log("Maximum consecutive ones with allowed flip count of k", maxConOneFlip( [1, 0, 1, 1, 0, 1],1));
+console.log(
+  "Maximum consecutive ones with allowed flip count of k",
+  maxConOneFlip([1, 0, 1, 1, 0, 1], 1),
+);
