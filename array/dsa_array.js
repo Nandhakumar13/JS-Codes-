@@ -1577,7 +1577,35 @@ function maxConOneFlip(arr, k) {
 }
 
 // console.log("Maximum consecutive ones with allowed flip count of k", maxConOneFlip([0, 0, 0, 1],2));
-console.log(
-  "Maximum consecutive ones with allowed flip count of k",
-  maxConOneFlip([1, 0, 1, 1, 0, 1], 1),
-);
+// console.log(
+//   "Maximum consecutive ones with allowed flip count of k",
+//   maxConOneFlip([1, 0, 1, 1, 0, 1], 1),
+// );
+
+
+//56. Longest subarray with at most K distinct elements.
+
+function longestSubArrWithKdistinct(arr,k){
+  let left = 0;
+  let map = new Map();
+  let maxCount = 0;
+
+  for(let right = 0; right < arr.length; right++){
+   
+    map.set(arr[right],( map.get(arr[right]) || 0) + 1);
+
+    while(map.size > k){
+      map.set(arr[left], map.get(arr[left]) - 1);
+      if(map.get(arr[left]) === 0) {
+        map.delete(arr[left]);
+      }
+      left++;
+    }
+
+    maxCount = Math.max(maxCount, right - left + 1)
+  }
+
+  return maxCount;
+}
+
+console.log("Longest substring with k distinct element", longestSubArrWithKdistinct([1, 2, 1, 3, 4, 3, 3, 2],3))
