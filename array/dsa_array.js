@@ -1608,4 +1608,33 @@ function longestSubArrWithKdistinct(arr,k){
   return maxCount;
 }
 
-console.log("Longest substring with k distinct element", longestSubArrWithKdistinct([1, 2, 1, 3, 4, 3, 3, 2],3))
+// console.log("Longest substring with k distinct element", longestSubArrWithKdistinct([1, 2, 1, 3, 4, 3, 3, 2],3))
+
+
+// 57. Longest substring without repeating characters (array/string pattern).
+
+function longestSubStrNoRepeatChar(str){
+  let n = str.length;
+  let maxLength = 0;
+ 
+  let arr = str.split('');
+  
+
+  for(let i = 0; i< n; i++){
+    let string = "";
+    let count = 0;
+    let set = new Set();
+    for(let j = i; j < n; j++){
+        if(set.has(arr[j])){
+          break;
+        }
+        set.add(arr[j]);
+        count++;
+    }
+    maxLength = Math.max(count,maxLength);
+
+  }
+  return maxLength;
+}
+
+console.log("Substrings for the given string is", longestSubStrNoRepeatChar("abcadef"));
