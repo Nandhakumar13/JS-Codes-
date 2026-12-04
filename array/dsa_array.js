@@ -1637,4 +1637,25 @@ function longestSubStrNoRepeatChar(str){
   return maxLength;
 }
 
-console.log("Substrings for the given string is", longestSubStrNoRepeatChar("abcadef"));
+
+function longestSubStrNoRepeatChar02(str){
+  let left = 0;
+  let maxLength = 0;
+  let set = new Set();
+  let arr = str.split('');
+  let n = arr.length;
+
+  for(let i = 0; i<n; i++){
+    while(set.has(arr[i])){
+      set.delete(arr[left]);
+      left++;
+    }
+    set.add(arr[i]);
+    maxLength = Math.max(i-left+1, maxLength);
+  }
+
+  return maxLength;
+  
+}
+// console.log("Substrings for the given string is", longestSubStrNoRepeatChar("abcadef"));
+console.log("Substrings for the given string is", longestSubStrNoRepeatChar02("abcadef"));
