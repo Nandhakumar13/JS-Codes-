@@ -1562,15 +1562,16 @@ function maxConOneFlip(arr, k) {
   let n = arr.length;
 
   for (let right = 0; right < n; right++) {
-
     if (arr[right] == 0) {
       zeroCount++;
     }
-     while(zeroCount > k){
-       if(arr[left] ==0) {zeroCount--};
-        left++;
+    while (zeroCount > k) {
+      if (arr[left] == 0) {
+        zeroCount--;
+      }
+      left++;
     }
-    maxCount = Math.max(right-left+1, maxCount);
+    maxCount = Math.max(right - left + 1, maxCount);
   }
 
   return maxCount;
@@ -1582,27 +1583,25 @@ function maxConOneFlip(arr, k) {
 //   maxConOneFlip([1, 0, 1, 1, 0, 1], 1),
 // );
 
-
 //56. Longest subarray with at most K distinct elements.
 
-function longestSubArrWithKdistinct(arr,k){
+function longestSubArrWithKdistinct(arr, k) {
   let left = 0;
   let map = new Map();
   let maxCount = 0;
 
-  for(let right = 0; right < arr.length; right++){
-   
-    map.set(arr[right],( map.get(arr[right]) || 0) + 1);
+  for (let right = 0; right < arr.length; right++) {
+    map.set(arr[right], (map.get(arr[right]) || 0) + 1);
 
-    while(map.size > k){
+    while (map.size > k) {
       map.set(arr[left], map.get(arr[left]) - 1);
-      if(map.get(arr[left]) === 0) {
+      if (map.get(arr[left]) === 0) {
         map.delete(arr[left]);
       }
       left++;
     }
 
-    maxCount = Math.max(maxCount, right - left + 1)
+    maxCount = Math.max(maxCount, right - left + 1);
   }
 
   return maxCount;
@@ -1610,52 +1609,98 @@ function longestSubArrWithKdistinct(arr,k){
 
 // console.log("Longest substring with k distinct element", longestSubArrWithKdistinct([1, 2, 1, 3, 4, 3, 3, 2],3))
 
-
 // 57. Longest substring without repeating characters (array/string pattern).
 
-function longestSubStrNoRepeatChar(str){
+function longestSubStrNoRepeatChar(str) {
   let n = str.length;
   let maxLength = 0;
- 
-  let arr = str.split('');
-  
 
-  for(let i = 0; i< n; i++){
+  let arr = str.split("");
+
+  for (let i = 0; i < n; i++) {
     let string = "";
     let count = 0;
     let set = new Set();
-    for(let j = i; j < n; j++){
-        if(set.has(arr[j])){
-          break;
-        }
-        set.add(arr[j]);
-        count++;
+    for (let j = i; j < n; j++) {
+      if (set.has(arr[j])) {
+        break;
+      }
+      set.add(arr[j]);
+      count++;
     }
-    maxLength = Math.max(count,maxLength);
-
+    maxLength = Math.max(count, maxLength);
   }
   return maxLength;
 }
 
-
-function longestSubStrNoRepeatChar02(str){
+function longestSubStrNoRepeatChar02(str) {
   let left = 0;
   let maxLength = 0;
   let set = new Set();
-  let arr = str.split('');
+  let arr = str.split("");
   let n = arr.length;
 
-  for(let i = 0; i<n; i++){
-    while(set.has(arr[i])){
+  for (let i = 0; i < n; i++) {
+    while (set.has(arr[i])) {
       set.delete(arr[left]);
       left++;
     }
     set.add(arr[i]);
-    maxLength = Math.max(i-left+1, maxLength);
+    maxLength = Math.max(i - left + 1, maxLength);
   }
 
   return maxLength;
-  
 }
 // console.log("Substrings for the given string is", longestSubStrNoRepeatChar("abcadef"));
-console.log("Substrings for the given string is", longestSubStrNoRepeatChar02("abcadef"));
+// console.log("Substrings for the given string is", longestSubStrNoRepeatChar02("abcadef"));
+
+// 58. Minimum size subarray sum.
+
+function minSizeSubArray(t, s) {
+  let map = new Map();
+
+  for (const elem of s) {
+    map.set(elem, (map.get(elem) || 0) + 1);
+  }
+
+  let minLength = Infinity;
+  let left = 0;
+  let remaining = s.length;
+  let start = 0;
+
+  for (let right = 0; right < t.length; right++) {
+
+
+    if (map.has(t[right])) {
+      if (map.get(t[right]) > 0) {
+        remaining--;
+      }
+      map.set(t[right], (map.get(t[right]) || 0) - 1);
+    }
+
+    while (remaining === 0) {
+      let currentLength = right - left + 1;
+
+      if (currentLength < minLength) {
+        minLength = currentLength;
+        start = left;
+      }
+
+      if (map.has(t[left])) {
+        map.set(t[left], map.get(t[left]) + 1);
+
+        if (map.get(t[left]) > 0) {
+          remaining++;
+        }
+      }
+
+      left++;
+    }
+
+    if (remaining === 0) minLength = Math.min(right - left + 1, minLength);
+  }
+  console.log(t.slice(start, start + minLength));
+  return minLength;
+}
+
+console.log("Min Size of subArray", minSizeSubArray("ADOBEC", "ABC"));
