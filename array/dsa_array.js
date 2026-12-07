@@ -1750,5 +1750,30 @@ function numSubarrayProductLessThanK02(nums,k){
   return count;
 }
 
-console.log("Subarrays of the given array", numSubarrayProductLessThanK([10, 5, 2, 6], 100),);
-console.log("Subarrays of the given array", numSubarrayProductLessThanK02([100, 5, 2, 6], 100),);
+// console.log("Subarrays of the given array", numSubarrayProductLessThanK([10, 5, 2, 6], 100),);
+// console.log("Subarrays of the given array", numSubarrayProductLessThanK02([100, 5, 2, 6], 100),);
+
+// 60. Maximum number of vowels in a substring of size K.
+
+function maxVowels(s,k){
+  let set = new Set(['a','e','i','o','u']);
+  let count = 0;
+  let n = s.length;
+
+  for(let i = 0; i< k; i++){
+    if(set.has(s[i])){
+      count++;
+    }
+  }
+  let maxCount = count;
+  for(let i = k; i < n; i++){
+    if(set.has(s[i])) count++;
+    if(set.has(s[i-k])) count--;
+    maxCount = Math.max(count,maxCount)
+  }
+  console.log(set);
+  return maxCount;
+}
+
+console.log("max vowels", maxVowels("leetcode",3));
+console.log("max vowels", maxVowels("abciiidef",3));
