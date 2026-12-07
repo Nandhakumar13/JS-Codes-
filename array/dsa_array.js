@@ -1669,8 +1669,6 @@ function minSizeSubArray(t, s) {
   let start = 0;
 
   for (let right = 0; right < t.length; right++) {
-
-
     if (map.has(t[right])) {
       if (map.get(t[right]) > 0) {
         remaining--;
@@ -1701,9 +1699,36 @@ function minSizeSubArray(t, s) {
   }
   console.log(t.slice(start, start + minLength));
   // return minLength;
-  return minLength === Infinity
-  ? ""
-  : t.slice(start, start + minLength);
+  return minLength === Infinity ? "" : t.slice(start, start + minLength);
 }
 
-console.log("Min Size of subArray", minSizeSubArray("ADOBCEC", "ABC"));
+// console.log("Min Size of subArray", minSizeSubArray("ADOBCEC", "ABC"));
+
+//59. Subarray product less than K.
+
+function numSubarrayProductLessThanK(nums, k) {
+  let n = nums.length;
+  let count = 0;
+
+  for (let i = 0; i < n; i++) {
+    let res = [];
+    let prod = 1;
+    for (let j = i; j < n; j++) {
+      prod *= nums[j];
+      if (prod < k) {
+        // res.push(nums[j]);
+        // console.log(res);
+        count++;
+      }
+      else{
+        break;
+      }
+    }
+  }
+  return count;
+}
+
+console.log(
+  "Subarrays of the given array",
+  numSubarrayProductLessThanK([10, 5, 2, 6], 100),
+);
