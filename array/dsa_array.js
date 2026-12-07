@@ -1771,7 +1771,6 @@ function maxVowels(s,k){
     if(set.has(s[i-k])) count--;
     maxCount = Math.max(count,maxCount)
   }
-  console.log(set);
   return maxCount;
 }
 
