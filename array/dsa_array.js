@@ -1728,7 +1728,27 @@ function numSubarrayProductLessThanK(nums, k) {
   return count;
 }
 
-console.log(
-  "Subarrays of the given array",
-  numSubarrayProductLessThanK([10, 5, 2, 6], 100),
-);
+function numSubarrayProductLessThanK02(nums,k){
+  let left = 0;
+  let count = 0;
+  let prod = 1;
+  let n = nums.length;
+
+  for(let right = 0; right < n; right++){
+    prod *= nums[right];
+
+    while(prod >= k){
+      prod=prod/nums[left];
+      left++;
+    }
+
+    if(prod < k){
+      count += right - left + 1;
+    }
+  }
+
+  return count;
+}
+
+console.log("Subarrays of the given array", numSubarrayProductLessThanK([10, 5, 2, 6], 100),);
+console.log("Subarrays of the given array", numSubarrayProductLessThanK02([100, 5, 2, 6], 100),);
