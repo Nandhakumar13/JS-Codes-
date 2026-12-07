@@ -1700,7 +1700,10 @@ function minSizeSubArray(t, s) {
     if (remaining === 0) minLength = Math.min(right - left + 1, minLength);
   }
   console.log(t.slice(start, start + minLength));
-  return minLength;
+  // return minLength;
+  return minLength === Infinity
+  ? ""
+  : t.slice(start, start + minLength);
 }
 
-console.log("Min Size of subArray", minSizeSubArray("ADOBEC", "ABC"));
+console.log("Min Size of subArray", minSizeSubArray("ADOBCEC", "ABC"));
