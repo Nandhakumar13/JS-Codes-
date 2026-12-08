@@ -1774,5 +1774,28 @@ function maxVowels(s,k){
   return maxCount;
 }
 
-console.log("max vowels", maxVowels("leetcode",3));
-console.log("max vowels", maxVowels("abciiidef",3));
+// console.log("max vowels", maxVowels("leetcode",3));
+// console.log("max vowels", maxVowels("abciiidef",3));
+
+
+function printPrimeNumbers(num){
+  let res = [];
+  for(let i = 2; i <= num; i++){
+    if(isPrime(i)){
+      res.push(i);
+    }
+  }
+  return res;
+}
+
+function isPrime(num){
+  for(let i = 2; i * i <= num; i++){
+    if(num%i === 0){
+      return false;
+    }
+  }
+  return true;
+}
+
+
+console.log("print all prime numbers", printPrimeNumbers(29));
