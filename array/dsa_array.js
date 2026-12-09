@@ -1719,8 +1719,7 @@ function numSubarrayProductLessThanK(nums, k) {
         // res.push(nums[j]);
         // console.log(res);
         count++;
-      }
-      else{
+      } else {
         break;
       }
     }
@@ -1728,21 +1727,21 @@ function numSubarrayProductLessThanK(nums, k) {
   return count;
 }
 
-function numSubarrayProductLessThanK02(nums,k){
+function numSubarrayProductLessThanK02(nums, k) {
   let left = 0;
   let count = 0;
   let prod = 1;
   let n = nums.length;
 
-  for(let right = 0; right < n; right++){
+  for (let right = 0; right < n; right++) {
     prod *= nums[right];
 
-    while(prod >= k){
-      prod=prod/nums[left];
+    while (prod >= k) {
+      prod = prod / nums[left];
       left++;
     }
 
-    if(prod < k){
+    if (prod < k) {
       count += right - left + 1;
     }
   }
@@ -1755,21 +1754,21 @@ function numSubarrayProductLessThanK02(nums,k){
 
 // 60. Maximum number of vowels in a substring of size K.
 
-function maxVowels(s,k){
-  let set = new Set(['a','e','i','o','u']);
+function maxVowels(s, k) {
+  let set = new Set(["a", "e", "i", "o", "u"]);
   let count = 0;
   let n = s.length;
 
-  for(let i = 0; i< k; i++){
-    if(set.has(s[i])){
+  for (let i = 0; i < k; i++) {
+    if (set.has(s[i])) {
       count++;
     }
   }
   let maxCount = count;
-  for(let i = k; i < n; i++){
-    if(set.has(s[i])) count++;
-    if(set.has(s[i-k])) count--;
-    maxCount = Math.max(count,maxCount)
+  for (let i = k; i < n; i++) {
+    if (set.has(s[i])) count++;
+    if (set.has(s[i - k])) count--;
+    maxCount = Math.max(count, maxCount);
   }
   return maxCount;
 }
@@ -1777,108 +1776,97 @@ function maxVowels(s,k){
 // console.log("max vowels", maxVowels("leetcode",3));
 // console.log("max vowels", maxVowels("abciiidef",3));
 
-
-function printPrimeNumbers(num){
+function printPrimeNumbers(num) {
   let res = [];
-  for(let i = 2; i <= num; i++){
-    if(isPrime(i)){
+  for (let i = 2; i <= num; i++) {
+    if (isPrime(i)) {
       res.push(i);
     }
   }
   return res;
 }
 
-function isPrime(num){
-  for(let i = 2; i * i <= num; i++){
-    if(num%i === 0){
+function isPrime(num) {
+  for (let i = 2; i * i <= num; i++) {
+    if (num % i === 0) {
       return false;
     }
   }
   return true;
 }
 
-
 // console.log("print all prime numbers", printPrimeNumbers(29));
-
 
 // Problem 81: Binary Search (Iterative)
 
-
-function binarySearchIndex(arr,k){
+function binarySearchIndex(arr, k) {
   let n = arr.length;
   let left = 0;
-  let right = n -1;
+  let right = n - 1;
   let ans = -1;
 
-  while(left <= right){
-    let mid = Math.floor((left + right) /2);
+  while (left <= right) {
+    let mid = Math.floor((left + right) / 2);
 
-    if(arr[mid] == k){
+    if (arr[mid] == k) {
       ans = mid;
       return ans;
-    }else if(arr[mid] < k){
-      left = mid + 1; 
-    }else{
+    } else if (arr[mid] < k) {
+      left = mid + 1;
+    } else {
       right = mid - 1;
     }
   }
   return -1;
 }
 
-
 // console.log("Binary search of index", binarySearchIndex([2, 4, 6, 8],2))
 // console.log("Binary search of index", binarySearchIndex([1, 3, 5, 7, 9],5))
 // console.log("Binary search of index", binarySearchIndex([1, 3, 5,5, 7, 9],5))
 
-
-
 //82. Binary search (recursive).
 
-function binarySearchInsert(arr,k){
+function binarySearchInsert(arr, k) {
   let n = arr.length;
   let left = 0;
   let right = n - 1;
 
-  while(left <= right){
-    let mid = left + Math.floor((right - left)/2);
+  while (left <= right) {
+    let mid = left + Math.floor((right - left) / 2);
 
-    if(arr[mid] == k){
+    if (arr[mid] == k) {
       return mid;
-    }
-    else if(arr[mid] < k){
+    } else if (arr[mid] < k) {
       left = mid + 1;
-    }else{
+    } else {
       right = mid - 1;
     }
   }
   return left;
 }
 
-
 // console.log("Binary search of index", binarySearchInsert([1, 3, 5,5, 7, 9],10))
-
 
 // Problem 83: First and Last Position of Element
 
-function posOfElem(arr,k){
+function posOfElem(arr, k) {
   let n = arr.length;
   let left = 0;
   let right = n - 1;
-  return [findFirst(arr,k,left,right), findLast(arr,k,left,right)];
-
+  return [findFirst(arr, k, left, right), findLast(arr, k, left, right)];
 }
 
-function findFirst(arr,k,left,right){
+function findFirst(arr, k, left, right) {
   let ans = -1;
-  while(left <= right){
+  while (left <= right) {
     let mid = left + Math.floor((right - left) / 2);
 
-    if(arr[mid] ==  k){
+    if (arr[mid] == k) {
       right = mid - 1;
       ans = mid;
-    }else if(arr[mid] < k){
-      left = mid+1;
-    }else{
+    } else if (arr[mid] < k) {
+      left = mid + 1;
+    } else {
       right = mid - 1;
     }
   }
@@ -1886,84 +1874,113 @@ function findFirst(arr,k,left,right){
   return ans;
 }
 
-
-function findLast(arr,k,left,right){
+function findLast(arr, k, left, right) {
   let ans = -1;
-  while(left <= right){
+  while (left <= right) {
     let mid = left + Math.floor((right - left) / 2);
 
-    if(arr[mid] ==  k){
+    if (arr[mid] == k) {
       left = mid + 1;
       ans = mid;
-    }else if(arr[mid] < k){
-      left = mid+1;
-    }else{
+    } else if (arr[mid] < k) {
+      left = mid + 1;
+    } else {
       right = mid - 1;
     }
   }
 
   return ans;
 }
-
 
 // console.log("First and last position of the elem is ", posOfElem([5, 7, 7, 8, 10],8));
 // console.log("First and last position of the elem is ", posOfElem([5, 7, 7,8, 8, 10],8));
 // console.log("First and last position of the elem is ", posOfElem([5, 7, 7,8, 8, 10],9));
 
-
 // 84. Count occurrences of an element in a sorted array.
 
-function countOccurance(arr,k){
+function countOccurance(arr, k) {
   let n = arr.length;
   let map = new Map();
 
-  for(const elem of arr){
+  for (const elem of arr) {
     map.set(elem, (map.get(elem) || 0) + 1);
   }
 
-  if(map.has(k)) return map.get(k);
+  if (map.has(k)) return map.get(k);
   return 0;
 }
-
 
 // console.log("Count occurance of the target value", countOccurance([1, 2, 3, 4, 5],6));
 // console.log("Count occurance of the target value", countOccurance([1, 2, 3,4, 4, 5],4));
 
-function countOccuranceBinary(arr,k){
+function countOccuranceBinary(arr, k) {
+  let firstPosition = findPosElem(arr, k, true);
+  let lastPosition = findPosElem(arr, k, false);
 
-  let firstPosition = findPosElem(arr,k,true);
-  let lastPosition = findPosElem(arr,k,false);
+  if (firstPosition == -1) return 0;
 
-  if(firstPosition == -1) return 0;
-  
   return lastPosition - firstPosition + 1;
 }
 
-function findPosElem(arr,k,lowerBound){
-    let left = 0;
-    let right = arr.length - 1;
-    let ans = -1;
+function findPosElem(arr, k, lowerBound) {
+  let left = 0;
+  let right = arr.length - 1;
+  let ans = -1;
 
-    while(left <= right){
-      let mid = left + Math.floor((right - left)/ 2);
+  while (left <= right) {
+    let mid = left + Math.floor((right - left) / 2);
 
-      if(arr[mid] == k){
-        ans = mid;
-        if(lowerBound){
-          right = mid - 1;
-        }else{
-          left = mid + 1;
-        }
-      }else if(arr[mid] < k){
+    if (arr[mid] == k) {
+      ans = mid;
+      if (lowerBound) {
+        right = mid - 1;
+      } else {
         left = mid + 1;
-      }else{
+      }
+    } else if (arr[mid] < k) {
+      left = mid + 1;
+    } else {
+      right = mid - 1;
+    }
+  }
+
+  return ans;
+}
+
+// console.log("Count of accurance",countOccuranceBinary([1, 2, 2, 2, 2, 3],2) );
+// console.log("Count of accurance",countOccuranceBinary([1, 2, 3],2) );
+// console.log("Count of accurance",countOccuranceBinary([1, 2, 3],4) );
+
+// 87. Search in a rotated sorted array.
+// [6, 7, 8, 1, 2, 3, 4] 7
+function searchElemRotateArr(arr, k) {
+  let n = arr.length;
+  let left = 0;
+  let right = n - 1;
+
+  while (left <= right) {
+    let mid = left + Math.floor((right - left) / 2);
+
+    if (arr[mid] === k) {
+      return mid;
+    } else if (arr[left] <= arr[mid]) {
+      if (k >= arr[left] && k < arr[mid]) {
+        right = mid - 1;
+      } else {
+        left = mid + 1;
+      }
+    } else if (arr[left] > arr[mid]) {
+      if (k > arr[mid] && k <= arr[right]) {
+        left = mid + 1;
+      } else {
         right = mid - 1;
       }
     }
-
-    return ans;
+  }
+  return -1;
 }
 
-console.log("Count of accurance",countOccuranceBinary([1, 2, 2, 2, 2, 3],2) );
-console.log("Count of accurance",countOccuranceBinary([1, 2, 3],2) );
-console.log("Count of accurance",countOccuranceBinary([1, 2, 3],4) );
+console.log(
+  "Index of the element in the given array",
+  searchElemRotateArr([6, 7, 8, 1, 2, 3, 4], 7),
+);
