@@ -1829,3 +1829,31 @@ function binarySearchIndex(arr,k){
 // console.log("Binary search of index", binarySearchIndex([2, 4, 6, 8],2))
 // console.log("Binary search of index", binarySearchIndex([1, 3, 5, 7, 9],5))
 // console.log("Binary search of index", binarySearchIndex([1, 3, 5,5, 7, 9],5))
+
+
+
+//82. Binary search (recursive).
+
+function binarySearchInsert(arr,k){
+  let n = arr.length;
+  let left = 0;
+  let right = n - 1;
+
+  while(left <= right){
+    let mid = left + Math.floor((right - left)/2);
+
+    if(arr[mid] == k){
+      return mid;
+    }
+    else if(arr[mid] < k){
+      left = mid + 1;
+    }else{
+      right = mid - 1;
+    }
+  }
+  console.log(left,right);
+  return left;
+}
+
+
+console.log("Binary search of index", binarySearchInsert([1, 3, 5,5, 7, 9],10))
