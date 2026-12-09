@@ -1906,6 +1906,25 @@ function findLast(arr,k,left,right){
 }
 
 
-console.log("First and last position of the elem is ", posOfElem([5, 7, 7, 8, 10],8));
-console.log("First and last position of the elem is ", posOfElem([5, 7, 7,8, 8, 10],8));
-console.log("First and last position of the elem is ", posOfElem([5, 7, 7,8, 8, 10],9));
+// console.log("First and last position of the elem is ", posOfElem([5, 7, 7, 8, 10],8));
+// console.log("First and last position of the elem is ", posOfElem([5, 7, 7,8, 8, 10],8));
+// console.log("First and last position of the elem is ", posOfElem([5, 7, 7,8, 8, 10],9));
+
+
+// 84. Count occurrences of an element in a sorted array.
+
+function countOccurance(arr,k){
+  let n = arr.length;
+  let map = new Map();
+
+  for(const elem of arr){
+    map.set(elem, (map.get(elem) || 0) + 1);
+  }
+
+  if(map.has(k)) return map.get(k);
+  return 0;
+}
+
+
+console.log("Count occurance of the target value", countOccurance([1, 2, 3, 4, 5],6));
+console.log("Count occurance of the target value", countOccurance([1, 2, 3,4, 4, 5],4));
