@@ -1984,3 +1984,41 @@ console.log(
   "Index of the element in the given array",
   searchElemRotateArr([6, 7, 8, 1, 2, 3, 4], 7),
 );
+
+// Problem 86: Search in Rotated Sorted Array with Duplicates
+
+function searchElemInRotateArr(arr, k) {
+  let n = arr.length;
+  let left = 0;
+  let right = n - 1;
+
+  while (left <= right) {
+    let mid = left + Math.floor((right - left) / 2);
+    if (arr[mid] === k) {
+      return true;
+    } else if (arr[left] === arr[mid] && arr[mid] === arr[right]) {
+      left++;
+      right--;
+      continue;
+    } else if (arr[left] < arr[mid]) {
+      if (arr[mid] > k && arr[left] <= k) {
+        right = mid - 1;
+      } else {
+        left = mid + 1;
+      }
+    } else {
+      if (arr[mid] < k && arr[right] >= k) {
+        left = mid + 1;
+      } else {
+        right = mid - 1;
+      }
+    }
+  }
+
+  return false;
+}
+
+console.log(
+  "Search element in rotate arr",
+  searchElemInRotateArr([2, 5, 6, 0, 0, 1, 2], 0),
+);
