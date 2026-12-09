@@ -1798,4 +1798,34 @@ function isPrime(num){
 }
 
 
-console.log("print all prime numbers", printPrimeNumbers(29));
+// console.log("print all prime numbers", printPrimeNumbers(29));
+
+
+// Problem 81: Binary Search (Iterative)
+
+
+function binarySearchIndex(arr,k){
+  let n = arr.length;
+  let left = 0;
+  let right = n -1;
+  let ans = -1;
+
+  while(left <= right){
+    let mid = Math.floor((left + right) /2);
+
+    if(arr[mid] == k){
+      ans = mid;
+      return ans;
+    }else if(arr[mid] < k){
+      left = mid + 1; 
+    }else{
+      right = mid - 1;
+    }
+  }
+  return -1;
+}
+
+
+// console.log("Binary search of index", binarySearchIndex([2, 4, 6, 8],2))
+// console.log("Binary search of index", binarySearchIndex([1, 3, 5, 7, 9],5))
+// console.log("Binary search of index", binarySearchIndex([1, 3, 5,5, 7, 9],5))
