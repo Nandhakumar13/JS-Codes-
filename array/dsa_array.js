@@ -1926,5 +1926,44 @@ function countOccurance(arr,k){
 }
 
 
-console.log("Count occurance of the target value", countOccurance([1, 2, 3, 4, 5],6));
-console.log("Count occurance of the target value", countOccurance([1, 2, 3,4, 4, 5],4));
+// console.log("Count occurance of the target value", countOccurance([1, 2, 3, 4, 5],6));
+// console.log("Count occurance of the target value", countOccurance([1, 2, 3,4, 4, 5],4));
+
+function countOccuranceBinary(arr,k){
+
+  let firstPosition = findPosElem(arr,k,true);
+  let lastPosition = findPosElem(arr,k,false);
+
+  if(firstPosition == -1) return 0;
+  
+  return lastPosition - firstPosition + 1;
+}
+
+function findPosElem(arr,k,lowerBound){
+    let left = 0;
+    let right = arr.length - 1;
+    let ans = -1;
+
+    while(left <= right){
+      let mid = left + Math.floor((right - left)/ 2);
+
+      if(arr[mid] == k){
+        ans = mid;
+        if(lowerBound){
+          right = mid - 1;
+        }else{
+          left = mid + 1;
+        }
+      }else if(arr[mid] < k){
+        left = mid + 1;
+      }else{
+        right = mid - 1;
+      }
+    }
+
+    return ans;
+}
+
+console.log("Count of accurance",countOccuranceBinary([1, 2, 2, 2, 2, 3],2) );
+console.log("Count of accurance",countOccuranceBinary([1, 2, 3],2) );
+console.log("Count of accurance",countOccuranceBinary([1, 2, 3],4) );
