@@ -1851,9 +1851,61 @@ function binarySearchInsert(arr,k){
       right = mid - 1;
     }
   }
-  console.log(left,right);
   return left;
 }
 
 
-console.log("Binary search of index", binarySearchInsert([1, 3, 5,5, 7, 9],10))
+// console.log("Binary search of index", binarySearchInsert([1, 3, 5,5, 7, 9],10))
+
+
+// Problem 83: First and Last Position of Element
+
+function posOfElem(arr,k){
+  let n = arr.length;
+  let left = 0;
+  let right = n - 1;
+  return [findFirst(arr,k,left,right), findLast(arr,k,left,right)];
+
+}
+
+function findFirst(arr,k,left,right){
+  let ans = -1;
+  while(left <= right){
+    let mid = left + Math.floor((right - left) / 2);
+
+    if(arr[mid] ==  k){
+      right = mid - 1;
+      ans = mid;
+    }else if(arr[mid] < k){
+      left = mid+1;
+    }else{
+      right = mid - 1;
+    }
+  }
+
+  return ans;
+}
+
+
+function findLast(arr,k,left,right){
+  let ans = -1;
+  while(left <= right){
+    let mid = left + Math.floor((right - left) / 2);
+
+    if(arr[mid] ==  k){
+      left = mid + 1;
+      ans = mid;
+    }else if(arr[mid] < k){
+      left = mid+1;
+    }else{
+      right = mid - 1;
+    }
+  }
+
+  return ans;
+}
+
+
+console.log("First and last position of the elem is ", posOfElem([5, 7, 7, 8, 10],8));
+console.log("First and last position of the elem is ", posOfElem([5, 7, 7,8, 8, 10],8));
+console.log("First and last position of the elem is ", posOfElem([5, 7, 7,8, 8, 10],9));
