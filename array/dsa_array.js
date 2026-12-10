@@ -2071,4 +2071,47 @@ function pairWithGivenSum(arr,k){
   return ans;
 }
 
-console.log("Pair with given differnce", pairWithGivenSum([1, 5, 3, 4, 2],7));
+// console.log("Pair with given differnce", pairWithGivenSum([1, 5, 3, 4, 2],7));
+
+
+// Pair with given diff
+
+function pairWithGivenDiff(arr,k){
+  let n = arr.length;
+  let left = 0;
+  let right = 1;
+  let ans = 0;
+  arr.sort((a,b) => a - b);
+  while(right < n){
+    let diff = arr[right] - arr[left];
+    
+    if(left == right){
+      right++;
+      continue;
+    }
+
+    if(diff < k){
+      right++;
+    }
+    else if(diff > k){
+      left++;
+    }else{
+      let leftVal = arr[left];
+      let rightVal = arr[right];
+
+      while(left < n && leftVal == arr[left]){
+        left++;
+      }
+      while(right < n && rightVal == arr[right]){
+        right++;
+      }
+
+      ans++;
+    }
+  }
+  return ans;
+}
+
+console.log("Print With Given Difference", pairWithGivenDiff([1, 5, 3, 4, 2],3));
+console.log("Print With Given Difference", pairWithGivenDiff([8, 12, 16, 4, 0, 20],4));
+console.log("Print With Given Difference", pairWithGivenDiff([1, 1, 1, 2, 2],0));
