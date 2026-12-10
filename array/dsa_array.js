@@ -2018,7 +2018,57 @@ function searchElemInRotateArr(arr, k) {
   return false;
 }
 
-console.log(
-  "Search element in rotate arr",
-  searchElemInRotateArr([2, 5, 6, 0, 0, 1, 2], 0),
-);
+// console.log(
+//   "Search element in rotate arr",
+//   searchElemInRotateArr([2, 5, 6, 0, 0, 1, 2], 0),
+// );
+
+
+// find pairs diff 
+
+function pairWithGivenDiff(arr,k){
+  let n = arr.length;
+  let left = 0;
+  let right = n - 1;
+  let ans = 0;
+
+  arr.sort((a,b) => a- b);
+  console.log(arr);
+  
+  while(left < right){
+    let diff = arr[right] - arr[left];
+    // let diff = arr[right] + arr[left];
+
+    if(diff == k){
+      if(arr[right] == arr[left]){
+        let count = right - left + 1;
+        ans += count * (count - 1) / 2;
+        return ans;
+      }
+      let c1 = 1;
+      let c2 = 1;
+
+      while(left < right && arr[left] == arr[left + 1]){
+        c1++;
+        left++;
+      }
+      while(left < right && arr[right] == arr[right - 1]){
+        c2++;
+        right--;
+      }
+      ans+= c1 * c2;
+      left++;
+      right--;
+    }
+    else if(diff < k){
+      left++
+    }
+    else{
+      right--
+    }
+  }
+
+  return ans;
+}
+
+console.log("Pair with given differnce", pairWithGivenDiff([1, 5, 3, 4, 2],3));
