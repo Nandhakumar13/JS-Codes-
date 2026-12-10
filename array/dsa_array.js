@@ -2112,6 +2112,22 @@ function pairWithGivenDiff(arr,k){
   return ans;
 }
 
-console.log("Print With Given Difference", pairWithGivenDiff([1, 5, 3, 4, 2],3));
-console.log("Print With Given Difference", pairWithGivenDiff([8, 12, 16, 4, 0, 20],4));
-console.log("Print With Given Difference", pairWithGivenDiff([1, 1, 1, 2, 2],0));
+// console.log("Print With Given Difference", pairWithGivenDiff([1, 5, 3, 4, 2],3));
+// console.log("Print With Given Difference", pairWithGivenDiff([8, 12, 16, 4, 0, 20],4));
+// console.log("Print With Given Difference", pairWithGivenDiff([1, 1, 1, 2, 2],0));
+
+// DSA Get Excel Column Name
+function getExcelColName(num){
+  let res= '';
+  
+
+  while(num > 0){
+    let char = (num-1) % 26;
+    res = String.fromCharCode(65 + char) + res;
+    num = Math.floor((num - 1) / 26);
+  }
+  return res;
+}
+
+console.log("Get excel column for the given val", getExcelColName(27));
+console.log("Get excel column for the given val", getExcelColName(29));
