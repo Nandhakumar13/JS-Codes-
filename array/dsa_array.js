@@ -2026,7 +2026,7 @@ function searchElemInRotateArr(arr, k) {
 
 // find pairs diff 
 
-function pairWithGivenDiff(arr,k){
+function pairWithGivenSum(arr,k){
   let n = arr.length;
   let left = 0;
   let right = n - 1;
@@ -2036,8 +2036,8 @@ function pairWithGivenDiff(arr,k){
   console.log(arr);
   
   while(left < right){
-    let diff = arr[right] - arr[left];
-    // let diff = arr[right] + arr[left];
+    // let diff = arr[right] - arr[left];
+    let diff = arr[right] + arr[left];
 
     if(diff == k){
       if(arr[right] == arr[left]){
@@ -2071,4 +2071,4 @@ function pairWithGivenDiff(arr,k){
   return ans;
 }
 
-console.log("Pair with given differnce", pairWithGivenDiff([1, 5, 3, 4, 2],3));
+console.log("Pair with given differnce", pairWithGivenSum([1, 5, 3, 4, 2],7));
