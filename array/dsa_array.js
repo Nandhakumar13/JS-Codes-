@@ -2129,5 +2129,25 @@ function getExcelColName(num){
   return res;
 }
 
-console.log("Get excel column for the given val", getExcelColName(27));
-console.log("Get excel column for the given val", getExcelColName(29));
+// console.log("Get excel column for the given val", getExcelColName(27));
+// console.log("Get excel column for the given val", getExcelColName(29));
+
+
+// pascal triangle
+
+function pascalTriangle(n){
+  let arr = Array.from({length:n}, () => Array(n).fill(0));
+  // console.log(arr);
+  arr[0][0] = 1;
+  for(let i = 1; i < n; i++){
+    arr[i][0] = 1;
+    for(let j = 1; j<n; j++){
+      arr[i][j] = arr[i-1][j-1]+arr[i-1][j];
+    }
+    arr[i][i] = 1;
+  }
+  // console.log(arr);
+  return arr;
+}
+
+console.log("Pascal Triangle", pascalTriangle(5));
