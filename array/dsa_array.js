@@ -2150,4 +2150,24 @@ function pascalTriangle(n){
   return arr;
 }
 
-console.log("Pascal Triangle", pascalTriangle(5));
+// console.log("Pascal Triangle", pascalTriangle(5));
+
+
+// print valid paranthesis
+
+function printValidParenthesis(n){
+  solveReactive(n,0,0,"");
+}
+
+function solveReactive(n,op,cl,str){
+  if(op > n || cl > n || op < cl) return;
+  if(str.length == 2 * n){
+    console.log(str);
+    return;
+  }
+
+  solveReactive(n,op+1,cl,str+"[")
+  solveReactive(n,op,cl+1,str+"]")
+}
+
+console.log("print valid parenthesis", printValidParenthesis(2));
