@@ -2170,4 +2170,22 @@ function solveReactive(n,op,cl,str){
   solveReactive(n,op,cl+1,str+"]")
 }
 
-console.log("print valid parenthesis", printValidParenthesis(2));
+// console.log("print valid parenthesis", printValidParenthesis(2));
+
+
+function pascalTriangel02(n){
+  let arr = [];
+
+  for(let i = 0; i <n; i++){
+    arr[i] = [];
+    for(let j = 0; j <= i; j++){
+      if(i == j || j==0){
+        arr[i][j] =1
+      }else{
+        arr[i][j] = arr[i-1][j] + arr[i-1][j-1];
+      }
+    }
+  }
+  return arr;
+}
+console.log(pascalTriangel02(3));
