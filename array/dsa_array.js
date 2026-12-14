@@ -2178,7 +2178,7 @@ function pascalTriangel02(n){
 
   for(let i = 0; i <n; i++){
     arr[i] = [];
-    for(let j = 0; j <= i; j++){
+    for(let j = 0; j <=  i; j++){
       if(i == j || j==0){
         arr[i][j] =1
       }else{
@@ -2189,3 +2189,27 @@ function pascalTriangel02(n){
   return arr;
 }
 console.log(pascalTriangel02(3));
+
+// print all the maze paths
+
+function printPath(A,B){
+  // solveMazePath(startRowIndex, startColIndex, DestinationRowIndex, DestinationColumnIndex, initialPathString);
+  return solveMazePath(0,0,A-1,B-1,"");
+}
+
+function solveMazePath(sr,sc,dr,dc,str){
+  if(sr > dr || sc > dc){
+    return [];
+  }
+
+  if(sr === dr && sc === dc){
+    return [str];
+  }
+
+  let down = solveMazePath(sr+1, sc, dr,dc, str+"D");
+  let right = solveMazePath(sr, sc+1, dr,dc, str+"R");
+
+  return [...down,...right];
+}
+
+console.log("print all paths of maze", printPath(3,3));
