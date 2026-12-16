@@ -2213,3 +2213,17 @@ function solveMazePath(sr,sc,dr,dc,str){
 }
 
 console.log("print all paths of maze", printPath(3,3));
+
+
+// Problem 87: Find Minimum in Rotated Sorted Array
+
+
+function findMinRotateArr(arr){
+    let left = 0;;
+    let n = arr.length;
+    let right = n - 1;
+
+    while(left < right){
+      
+    }
+}
