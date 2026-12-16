@@ -2227,3 +2227,18 @@ function findMinRotateArr(arr){
       
     }
 }
+
+// Binary Tree - Pre order traversal
+
+function preOrderTraverse(A){
+  let res = [];
+  printPreOrder(A,res);
+  return res;
+}
+
+function printPreOrder(A,res){
+  if(A == null) return;
+  res.push(A.data);
+  printPreOrder(A.left);
+  printPreOrder(A.right);
+}
