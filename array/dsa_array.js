@@ -2242,3 +2242,19 @@ function printPreOrder(A,res){
   printPreOrder(A.left);
   printPreOrder(A.right);
 }
+
+
+// Binary Tree - Post order traversal
+
+function postOrderTraverse(A){
+  let res = [];
+  printPostOrder(A,res);
+  return res;
+}
+
+function printPostOrder(A,res){
+  if(A == null) return;
+  printPostOrder(A.left);
+  printPostOrder(A.right);
+  res.push(A.data);
+}
