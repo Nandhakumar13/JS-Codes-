@@ -1980,10 +1980,10 @@ function searchElemRotateArr(arr, k) {
   return -1;
 }
 
-console.log(
-  "Index of the element in the given array",
-  searchElemRotateArr([6, 7, 8, 1, 2, 3, 4], 7),
-);
+// console.log(
+//   "Index of the element in the given array",
+//   searchElemRotateArr([6, 7, 8, 1, 2, 3, 4], 7),
+// );
 
 // Problem 86: Search in Rotated Sorted Array with Duplicates
 
@@ -2188,7 +2188,7 @@ function pascalTriangel02(n){
   }
   return arr;
 }
-console.log(pascalTriangel02(3));
+// console.log(pascalTriangel02(3));
 
 // print all the maze paths
 
@@ -2212,7 +2212,7 @@ function solveMazePath(sr,sc,dr,dc,str){
   return [...down,...right];
 }
 
-console.log("print all paths of maze", printPath(3,3));
+// console.log("print all paths of maze", printPath(3,3));
 
 
 // Problem 87: Find Minimum in Rotated Sorted Array
@@ -2222,12 +2222,19 @@ function findMinRotateArr(arr){
     let left = 0;;
     let n = arr.length;
     let right = n - 1;
-
     while(left < right){
-      
-    }
-}
+      let mid = left + Math.floor((right-left)/2);
 
+      if(arr[mid] > arr[right]){
+        left = mid+1
+      }else if(arr[mid] < arr[right]){
+        right = mid;
+      }
+    }
+
+    return arr[left];
+}
+console.log("Find the minimum element in the given rotated array", findMinRotateArr([4, 5, 6, 7, 0, 1, 2]));
 // Binary Tree - Pre order traversal
 
 function preOrderTraverse(A){
