@@ -2265,3 +2265,19 @@ function printPostOrder(A,res){
   printPostOrder(A.right);
   res.push(A.data);
 }
+
+
+// Binary Tree - In order traversal
+
+function inOrderTraversal(A){
+  let res = [];
+  printInorderTraversal(A,res);
+  return res;
+}
+
+function printInorderTraversal(A,res){
+  if(A == null) return;
+  printInorderTraversal(A.left);
+  res.push(A.data);
+  printInorderTraversal(A.right);
+}
