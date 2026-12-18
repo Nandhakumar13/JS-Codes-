@@ -2281,3 +2281,31 @@ function printInorderTraversal(A,res){
   res.push(A.data);
   printInorderTraversal(A.right);
 }
+
+
+// Binary Tree - level order
+
+function levelOrder(A){
+  let queue = [A];
+  let result = [];
+  let front = 0;
+
+  while(front < queue.length){
+    let level = [];
+    let size = queue.length - front;
+
+    for(let i = 0; i < size; i++){
+      let node = queue[front++];
+      level.push(node);
+      if(node.left !== null){
+        queue.add(node.left);
+      }
+      if(node.right !== null){
+        queue.add(node.right);
+      }
+      result.push(level);
+    }
+
+    return result;
+  }
+}
