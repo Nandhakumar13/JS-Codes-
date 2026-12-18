@@ -2296,7 +2296,7 @@ function levelOrder(A){
 
     for(let i = 0; i < size; i++){
       let node = queue[front++];
-      level.push(node);
+      level.push(node.data);
       if(node.left !== null){
         queue.add(node.left);
       }
@@ -2306,6 +2306,32 @@ function levelOrder(A){
       result.push(level);
     }
 
+    return result;
+  }
+}
+
+function printRightView(A){
+  let queue = [A];
+  let result = [];
+  let front = 0;
+
+  while(front < queue.length){
+    let size = queue.size - front;
+    let node = queue[front++];
+
+    for(let i = 0; i < size; i++){
+      if(i == size - 1){
+        result.push(node.data);
+      }
+
+      if(node.left !== null){
+        queue.push(node.left);
+      }
+
+      if(node.right !== null){
+        queue.push(node.right);
+      }
+    }
     return result;
   }
 }
