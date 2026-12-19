@@ -2396,3 +2396,23 @@ function nodeDeletion(node,key){
   }
   return node;
 }
+
+
+// Binary Tree - Key Search
+
+function searchKey(root,k){
+  let temp = root;
+  
+  if(root == null) return false;
+
+  while(temp !== null){
+    if(temp.data == k){
+      return true
+    }else if(temp.data > k){
+      temp = temp.left;
+    }else{
+      temp = temp.right
+    }
+  }
+  return false;
+}
