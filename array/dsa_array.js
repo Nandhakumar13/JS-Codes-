@@ -2361,3 +2361,38 @@ function printLeftView(A){
   }
   return result;
 }
+
+
+// Binary Tree - Node Deletion
+
+function nodeDeletion(node,key){
+  if(node == null) return;
+
+  if(node.data === key){
+
+    // leaf element
+    if(node.left == null && node.right == null) {
+      return null;
+    }else if(node.left == null){  // node with single right node
+        return node.right;
+    }else if(node.right == null){ // node with single left node
+      return node.left
+    }else{  // node with right-left node
+      let temp = node.left;
+
+      while(temp.right !== null){
+        temp = temp.right;
+      }
+
+      node.data = temp.data;
+      node.left = nodeDeletion(node.left, temp.data)
+      return node;
+    }
+
+  }else if(node.data > key){
+    node.left = nodeDeletion(node.left,key)
+  }else{
+    node.right =  nodeDeletion(node.right, key);
+  }
+  return node;
+}
