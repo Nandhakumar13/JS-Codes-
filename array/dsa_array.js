@@ -2416,3 +2416,22 @@ function searchKey(root,k){
   }
   return false;
 }
+
+
+// construct BST from sorted Array
+
+function constructBST(arr){
+  return printBST(arr,0,arr.length-1);
+}
+
+function printBST(arr,low,high){
+  if(low > high) return null;
+  let mid = low + Math.floor((high - low)/2);
+
+  let newNd = new Node(arr[mid]);
+
+  newNd.left = printBST(arr,low,mid-1)
+  newNd.right = printBST(arr,mid+1,high);
+  return newNd;
+
+}
