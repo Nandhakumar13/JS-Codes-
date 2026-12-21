@@ -2435,3 +2435,22 @@ function printBST(arr,low,high){
   return newNd;
 
 }
+
+
+// Check for BST with One Child
+function checkBSTWithOneChild(A) {
+
+        let n = A.length;
+
+        for (let i = 0; i < n - 1; i++) {
+
+            let next = A[i + 1] - A[i];
+            let last = A[n - 1] - A[i];
+
+            if (next * last <= 0) {
+                return "NO";
+            }
+        }
+
+        return "YES";
+    }
