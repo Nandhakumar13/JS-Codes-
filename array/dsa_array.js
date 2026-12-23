@@ -2521,4 +2521,22 @@ function findSingleElem(arr){
   return res;
 }
 
+function findSingleElem02(arr){
+  let n = arr.length;
+  let left = 0;
+  let right = n - 1;
+
+  while(left < right){
+    let mid = left + Math.floor((right-left)/2);
+    mid = mid - (mid % 2);
+
+    if(arr[mid] == arr[mid+1]){
+      left = mid+2
+    }else if(arr[mid] !== arr[mid+1]){
+      right = mid;
+    }
+  }
+  return arr[left];
+}
 console.log("Find Single Element", findSingleElem([1, 1, 2, 2, 3]));
+console.log("Find Single Element", findSingleElem02([1, 1, 2, 2, 3]));
