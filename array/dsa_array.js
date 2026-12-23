@@ -2480,3 +2480,28 @@ function minRotateArrWithDuplicate(arr){
 
 console.log("Find Minimum in the sorted rotated array with duplicates", minRotateArrWithDuplicate([2, 2, 2, 0, 1]));
 console.log("Find Minimum in the sorted rotated array with duplicates", minRotateArrWithDuplicate([3, 3, 1, 3]));
+
+
+
+// 89. Find the number of rotations in a sorted array.
+
+function findTheCountOfRotations(arr){
+  let n = arr.length;
+  let left = 0;
+  let right = n - 1;
+
+  while(left < right){
+    let mid = left + Math.floor((right - left) /2);
+
+    if(arr[mid] > arr[right]){
+        left = mid +1
+    }else if(arr[mid] < arr[right]){
+       right =  mid
+    }
+  }
+
+  return left;
+}
+
+console.log("Count of rotation in the sorted array", findTheCountOfRotations([4, 5, 6, 7, 0, 1, 2]));
+console.log("Count of rotation in the sorted array", findTheCountOfRotations([1, 2, 3, 4, 5]));
