@@ -2234,7 +2234,7 @@ function findMinRotateArr(arr){
 
     return arr[left];
 }
-console.log("Find the minimum element in the given rotated array", findMinRotateArr([4, 5, 6, 7, 0, 1, 2]));
+// console.log("Find the minimum element in the given rotated array", findMinRotateArr([4, 5, 6, 7, 0, 1, 2]));
 // Binary Tree - Pre order traversal
 
 function preOrderTraverse(A){
@@ -2478,8 +2478,8 @@ function minRotateArrWithDuplicate(arr){
   return arr[left];
 }
 
-console.log("Find Minimum in the sorted rotated array with duplicates", minRotateArrWithDuplicate([2, 2, 2, 0, 1]));
-console.log("Find Minimum in the sorted rotated array with duplicates", minRotateArrWithDuplicate([3, 3, 1, 3]));
+// console.log("Find Minimum in the sorted rotated array with duplicates", minRotateArrWithDuplicate([2, 2, 2, 0, 1]));
+// console.log("Find Minimum in the sorted rotated array with duplicates", minRotateArrWithDuplicate([3, 3, 1, 3]));
 
 
 
@@ -2503,5 +2503,22 @@ function findTheCountOfRotations(arr){
   return left;
 }
 
-console.log("Count of rotation in the sorted array", findTheCountOfRotations([4, 5, 6, 7, 0, 1, 2]));
-console.log("Count of rotation in the sorted array", findTheCountOfRotations([1, 2, 3, 4, 5]));
+// console.log("Count of rotation in the sorted array", findTheCountOfRotations([4, 5, 6, 7, 0, 1, 2]));
+// console.log("Count of rotation in the sorted array", findTheCountOfRotations([1, 2, 3, 4, 5]));
+
+
+// 90. Find a single element in a sorted array.
+
+function findSingleElem(arr){
+  let res = arr[0];
+
+  let n = arr.length;
+
+  for(let i =1; i < n; i++){
+    res ^= arr[i];
+  }
+
+  return res;
+}
+
+console.log("Find Single Element", findSingleElem([1, 1, 2, 2, 3]));
