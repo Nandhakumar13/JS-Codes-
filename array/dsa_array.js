@@ -2538,5 +2538,32 @@ function findSingleElem02(arr){
   }
   return arr[left];
 }
-console.log("Find Single Element", findSingleElem([1, 1, 2, 2, 3]));
-console.log("Find Single Element", findSingleElem02([1, 1, 2, 2, 3]));
+// console.log("Find Single Element", findSingleElem([1, 1, 2, 2, 3]));
+// console.log("Find Single Element", findSingleElem02([1, 1, 2, 2, 3]));
+
+
+function findKthMinEleminBST(A,B){
+  let ans = -1;
+  let index =  1;
+
+  function inOrder(A){
+    if(A == null || ans !== -1) return;
+
+    inOrder(A.left);
+
+    if(B === index){
+       ans = A.data;
+       index++;
+       return
+    }else{
+      index++;
+    }
+
+    inOrder(A.right);
+
+  }
+
+  inOrder(A);
+
+  return ans;
+}
