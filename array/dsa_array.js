@@ -2586,3 +2586,28 @@ function hasPathSum(A,B){
   return left || right ? 1 : 0
 }
 
+// 92. Search in a nearly sorted array.
+
+function findElemInNearlySortedArr(arr,k){
+  let n = arr.length;
+  let left = 0;
+  let right = n - 1;
+
+  while(left < right){
+    let mid = left + Math.floor((right - left)/2);
+
+    if(arr[mid] == k){
+      return mid
+    }else if(arr[mid-1] == k){
+      return mid - 1;
+    }else if(arr[mid+1] == k){
+      return mid + 1;
+    }else if(arr[mid] > k){
+      right = mid - 2;
+    }else{
+        left = mid + 2;
+    }
+  }
+}
+
+console.log("find the element in the nearly sorted array", findElemInNearlySortedArr([10, 3, 40, 20, 50, 80, 70], 40));
