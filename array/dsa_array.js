@@ -2567,3 +2567,22 @@ function findKthMinEleminBST(A,B){
 
   return ans;
 }
+
+
+// path sum 
+
+function hasPathSum(A,B){
+  if(A == null ) return 0;
+
+  if(A.left == null && A.right == null){
+    return A.data == B ? 1 : 0
+  }
+
+  let remaining = A.data - B;
+
+  let left = hasPathSum(A.left, remaining);
+  let right = hasPathSum(A.right, remaining);
+
+  return left || right ? 1 : 0
+}
+
