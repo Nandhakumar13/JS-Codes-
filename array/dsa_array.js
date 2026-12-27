@@ -2023,48 +2023,45 @@ function searchElemInRotateArr(arr, k) {
 //   searchElemInRotateArr([2, 5, 6, 0, 0, 1, 2], 0),
 // );
 
+// find pairs diff
 
-// find pairs diff 
-
-function pairWithGivenSum(arr,k){
+function pairWithGivenSum(arr, k) {
   let n = arr.length;
   let left = 0;
   let right = n - 1;
   let ans = 0;
 
-  arr.sort((a,b) => a- b);
+  arr.sort((a, b) => a - b);
   console.log(arr);
-  
-  while(left < right){
+
+  while (left < right) {
     // let diff = arr[right] - arr[left];
     let diff = arr[right] + arr[left];
 
-    if(diff == k){
-      if(arr[right] == arr[left]){
+    if (diff == k) {
+      if (arr[right] == arr[left]) {
         let count = right - left + 1;
-        ans += count * (count - 1) / 2;
+        ans += (count * (count - 1)) / 2;
         return ans;
       }
       let c1 = 1;
       let c2 = 1;
 
-      while(left < right && arr[left] == arr[left + 1]){
+      while (left < right && arr[left] == arr[left + 1]) {
         c1++;
         left++;
       }
-      while(left < right && arr[right] == arr[right - 1]){
+      while (left < right && arr[right] == arr[right - 1]) {
         c2++;
         right--;
       }
-      ans+= c1 * c2;
+      ans += c1 * c2;
       left++;
       right--;
-    }
-    else if(diff < k){
-      left++
-    }
-    else{
-      right--
+    } else if (diff < k) {
+      left++;
+    } else {
+      right--;
     }
   }
 
@@ -2073,36 +2070,34 @@ function pairWithGivenSum(arr,k){
 
 // console.log("Pair with given differnce", pairWithGivenSum([1, 5, 3, 4, 2],7));
 
-
 // Pair with given diff
 
-function pairWithGivenDiff(arr,k){
+function pairWithGivenDiff(arr, k) {
   let n = arr.length;
   let left = 0;
   let right = 1;
   let ans = 0;
-  arr.sort((a,b) => a - b);
-  while(right < n){
+  arr.sort((a, b) => a - b);
+  while (right < n) {
     let diff = arr[right] - arr[left];
-    
-    if(left == right){
+
+    if (left == right) {
       right++;
       continue;
     }
 
-    if(diff < k){
+    if (diff < k) {
       right++;
-    }
-    else if(diff > k){
+    } else if (diff > k) {
       left++;
-    }else{
+    } else {
       let leftVal = arr[left];
       let rightVal = arr[right];
 
-      while(left < n && leftVal == arr[left]){
+      while (left < n && leftVal == arr[left]) {
         left++;
       }
-      while(right < n && rightVal == arr[right]){
+      while (right < n && rightVal == arr[right]) {
         right++;
       }
 
@@ -2117,12 +2112,11 @@ function pairWithGivenDiff(arr,k){
 // console.log("Print With Given Difference", pairWithGivenDiff([1, 1, 1, 2, 2],0));
 
 // DSA Get Excel Column Name
-function getExcelColName(num){
-  let res= '';
-  
+function getExcelColName(num) {
+  let res = "";
 
-  while(num > 0){
-    let char = (num-1) % 26;
+  while (num > 0) {
+    let char = (num - 1) % 26;
     res = String.fromCharCode(65 + char) + res;
     num = Math.floor((num - 1) / 26);
   }
@@ -2132,17 +2126,16 @@ function getExcelColName(num){
 // console.log("Get excel column for the given val", getExcelColName(27));
 // console.log("Get excel column for the given val", getExcelColName(29));
 
-
 // pascal triangle
 
-function pascalTriangle(n){
-  let arr = Array.from({length:n}, () => Array(n).fill(0));
+function pascalTriangle(n) {
+  let arr = Array.from({ length: n }, () => Array(n).fill(0));
   // console.log(arr);
   arr[0][0] = 1;
-  for(let i = 1; i < n; i++){
+  for (let i = 1; i < n; i++) {
     arr[i][0] = 1;
-    for(let j = 1; j<n; j++){
-      arr[i][j] = arr[i-1][j-1]+arr[i-1][j];
+    for (let j = 1; j < n; j++) {
+      arr[i][j] = arr[i - 1][j - 1] + arr[i - 1][j];
     }
     arr[i][i] = 1;
   }
@@ -2152,37 +2145,35 @@ function pascalTriangle(n){
 
 // console.log("Pascal Triangle", pascalTriangle(5));
 
-
 // print valid paranthesis
 
-function printValidParenthesis(n){
-  solveReactive(n,0,0,"");
+function printValidParenthesis(n) {
+  solveReactive(n, 0, 0, "");
 }
 
-function solveReactive(n,op,cl,str){
-  if(op > n || cl > n || op < cl) return;
-  if(str.length == 2 * n){
+function solveReactive(n, op, cl, str) {
+  if (op > n || cl > n || op < cl) return;
+  if (str.length == 2 * n) {
     console.log(str);
     return;
   }
 
-  solveReactive(n,op+1,cl,str+"[")
-  solveReactive(n,op,cl+1,str+"]")
+  solveReactive(n, op + 1, cl, str + "[");
+  solveReactive(n, op, cl + 1, str + "]");
 }
 
 // console.log("print valid parenthesis", printValidParenthesis(2));
 
-
-function pascalTriangel02(n){
+function pascalTriangel02(n) {
   let arr = [];
 
-  for(let i = 0; i <n; i++){
+  for (let i = 0; i < n; i++) {
     arr[i] = [];
-    for(let j = 0; j <=  i; j++){
-      if(i == j || j==0){
-        arr[i][j] =1
-      }else{
-        arr[i][j] = arr[i-1][j] + arr[i-1][j-1];
+    for (let j = 0; j <= i; j++) {
+      if (i == j || j == 0) {
+        arr[i][j] = 1;
+      } else {
+        arr[i][j] = arr[i - 1][j] + arr[i - 1][j - 1];
       }
     }
   }
@@ -2192,115 +2183,110 @@ function pascalTriangel02(n){
 
 // print all the maze paths
 
-function printPath(A,B){
+function printPath(A, B) {
   // solveMazePath(startRowIndex, startColIndex, DestinationRowIndex, DestinationColumnIndex, initialPathString);
-  return solveMazePath(0,0,A-1,B-1,"");
+  return solveMazePath(0, 0, A - 1, B - 1, "");
 }
 
-function solveMazePath(sr,sc,dr,dc,str){
-  if(sr > dr || sc > dc){
+function solveMazePath(sr, sc, dr, dc, str) {
+  if (sr > dr || sc > dc) {
     return [];
   }
 
-  if(sr === dr && sc === dc){
+  if (sr === dr && sc === dc) {
     return [str];
   }
 
-  let down = solveMazePath(sr+1, sc, dr,dc, str+"D");
-  let right = solveMazePath(sr, sc+1, dr,dc, str+"R");
+  let down = solveMazePath(sr + 1, sc, dr, dc, str + "D");
+  let right = solveMazePath(sr, sc + 1, dr, dc, str + "R");
 
-  return [...down,...right];
+  return [...down, ...right];
 }
 
 // console.log("print all paths of maze", printPath(3,3));
 
-
 // Problem 87: Find Minimum in Rotated Sorted Array
 
+function findMinRotateArr(arr) {
+  let left = 0;
+  let n = arr.length;
+  let right = n - 1;
+  while (left < right) {
+    let mid = left + Math.floor((right - left) / 2);
 
-function findMinRotateArr(arr){
-    let left = 0;;
-    let n = arr.length;
-    let right = n - 1;
-    while(left < right){
-      let mid = left + Math.floor((right-left)/2);
-
-      if(arr[mid] > arr[right]){
-        left = mid+1
-      }else if(arr[mid] < arr[right]){
-        right = mid;
-      }
+    if (arr[mid] > arr[right]) {
+      left = mid + 1;
+    } else if (arr[mid] < arr[right]) {
+      right = mid;
     }
+  }
 
-    return arr[left];
+  return arr[left];
 }
 // console.log("Find the minimum element in the given rotated array", findMinRotateArr([4, 5, 6, 7, 0, 1, 2]));
 // Binary Tree - Pre order traversal
 
-function preOrderTraverse(A){
+function preOrderTraverse(A) {
   let res = [];
-  printPreOrder(A,res);
+  printPreOrder(A, res);
   return res;
 }
 
-function printPreOrder(A,res){
-  if(A == null) return;
+function printPreOrder(A, res) {
+  if (A == null) return;
   res.push(A.data);
   printPreOrder(A.left);
   printPreOrder(A.right);
 }
 
-
 // Binary Tree - Post order traversal
 
-function postOrderTraverse(A){
+function postOrderTraverse(A) {
   let res = [];
-  printPostOrder(A,res);
+  printPostOrder(A, res);
   return res;
 }
 
-function printPostOrder(A,res){
-  if(A == null) return;
+function printPostOrder(A, res) {
+  if (A == null) return;
   printPostOrder(A.left);
   printPostOrder(A.right);
   res.push(A.data);
 }
 
-
 // Binary Tree - In order traversal
 
-function inOrderTraversal(A){
+function inOrderTraversal(A) {
   let res = [];
-  printInorderTraversal(A,res);
+  printInorderTraversal(A, res);
   return res;
 }
 
-function printInorderTraversal(A,res){
-  if(A == null) return;
+function printInorderTraversal(A, res) {
+  if (A == null) return;
   printInorderTraversal(A.left);
   res.push(A.data);
   printInorderTraversal(A.right);
 }
 
-
 // Binary Tree - level order
 
-function levelOrder(A){
+function levelOrder(A) {
   let queue = [A];
   let result = [];
   let front = 0;
 
-  while(front < queue.length){
+  while (front < queue.length) {
     let level = [];
     let size = queue.length - front;
 
-    for(let i = 0; i < size; i++){
+    for (let i = 0; i < size; i++) {
       let node = queue[front++];
       level.push(node.data);
-      if(node.left !== null){
+      if (node.left !== null) {
         queue.add(node.left);
       }
-      if(node.right !== null){
+      if (node.right !== null) {
         queue.add(node.right);
       }
       result.push(level);
@@ -2310,25 +2296,25 @@ function levelOrder(A){
   }
 }
 
-function printRightView(A){
+function printRightView(A) {
   let queue = [A];
   let result = [];
   let front = 0;
 
-  while(front < queue.length){
+  while (front < queue.length) {
     let size = queue.size - front;
-    
-    for(let i = 0; i < size; i++){
+
+    for (let i = 0; i < size; i++) {
       let node = queue[front++];
-      if(i == size - 1){
+      if (i == size - 1) {
         result.push(node.data);
       }
 
-      if(node.left !== null){
+      if (node.left !== null) {
         queue.push(node.left);
       }
 
-      if(node.right !== null){
+      if (node.right !== null) {
         queue.push(node.right);
       }
     }
@@ -2336,142 +2322,132 @@ function printRightView(A){
   }
 }
 
-
-function printLeftView(A){
+function printLeftView(A) {
   let queue = [A];
   let result = [];
   let front = 0;
 
-  while(front < queue.length){
+  while (front < queue.length) {
     let size = queue.length - front;
-    
-    for(let i =0; i < size; i++){
+
+    for (let i = 0; i < size; i++) {
       let node = queue[front++];
-      if(i == 0){
+      if (i == 0) {
         result.push(node.data);
       }
-      if(node.left !== null){
+      if (node.left !== null) {
         queue.push(node.left);
       }
-      if(node.right !== null){
+      if (node.right !== null) {
         queue.push(node.right);
       }
     }
-
   }
   return result;
 }
 
-
 // Binary Tree - Node Deletion
 
-function nodeDeletion(node,key){
-  if(node == null) return;
+function nodeDeletion(node, key) {
+  if (node == null) return;
 
-  if(node.data === key){
-
+  if (node.data === key) {
     // leaf element
-    if(node.left == null && node.right == null) {
+    if (node.left == null && node.right == null) {
       return null;
-    }else if(node.left == null){  // node with single right node
-        return node.right;
-    }else if(node.right == null){ // node with single left node
-      return node.left
-    }else{  // node with right-left node
+    } else if (node.left == null) {
+      // node with single right node
+      return node.right;
+    } else if (node.right == null) {
+      // node with single left node
+      return node.left;
+    } else {
+      // node with right-left node
       let temp = node.left;
 
-      while(temp.right !== null){
+      while (temp.right !== null) {
         temp = temp.right;
       }
 
       node.data = temp.data;
-      node.left = nodeDeletion(node.left, temp.data)
+      node.left = nodeDeletion(node.left, temp.data);
       return node;
     }
-
-  }else if(node.data > key){
-    node.left = nodeDeletion(node.left,key)
-  }else{
-    node.right =  nodeDeletion(node.right, key);
+  } else if (node.data > key) {
+    node.left = nodeDeletion(node.left, key);
+  } else {
+    node.right = nodeDeletion(node.right, key);
   }
   return node;
 }
 
-
 // Binary Tree - Key Search
 
-function searchKey(root,k){
+function searchKey(root, k) {
   let temp = root;
-  
-  if(root == null) return false;
 
-  while(temp !== null){
-    if(temp.data == k){
-      return true
-    }else if(temp.data > k){
+  if (root == null) return false;
+
+  while (temp !== null) {
+    if (temp.data == k) {
+      return true;
+    } else if (temp.data > k) {
       temp = temp.left;
-    }else{
-      temp = temp.right
+    } else {
+      temp = temp.right;
     }
   }
   return false;
 }
 
-
 // construct BST from sorted Array
 
-function constructBST(arr){
-  return printBST(arr,0,arr.length-1);
+function constructBST(arr) {
+  return printBST(arr, 0, arr.length - 1);
 }
 
-function printBST(arr,low,high){
-  if(low > high) return null;
-  let mid = low + Math.floor((high - low)/2);
+function printBST(arr, low, high) {
+  if (low > high) return null;
+  let mid = low + Math.floor((high - low) / 2);
 
   let newNd = new Node(arr[mid]);
 
-  newNd.left = printBST(arr,low,mid-1)
-  newNd.right = printBST(arr,mid+1,high);
+  newNd.left = printBST(arr, low, mid - 1);
+  newNd.right = printBST(arr, mid + 1, high);
   return newNd;
-
 }
-
 
 // Check for BST with One Child
 function checkBSTWithOneChild(A) {
+  let n = A.length;
 
-        let n = A.length;
+  for (let i = 0; i < n - 1; i++) {
+    let next = A[i + 1] - A[i];
+    let last = A[n - 1] - A[i];
 
-        for (let i = 0; i < n - 1; i++) {
-
-            let next = A[i + 1] - A[i];
-            let last = A[n - 1] - A[i];
-
-            if (next * last <= 0) {
-                return "NO";
-            }
-        }
-
-        return "YES";
+    if (next * last <= 0) {
+      return "NO";
     }
+  }
 
+  return "YES";
+}
 
 // Problem 88: Find Minimum in Rotated Sorted Array with Duplicates
 
-function minRotateArrWithDuplicate(arr){
+function minRotateArrWithDuplicate(arr) {
   let n = arr.length;
-  let left= 0;
+  let left = 0;
   let right = n - 1;
 
-  while(left < right ){
-    let mid = left + Math.floor((right - left)/2);
+  while (left < right) {
+    let mid = left + Math.floor((right - left) / 2);
 
-    if(arr[mid] > arr[right]){
-        left =mid + 1;
-    }else if(arr[mid] < arr[right]){
+    if (arr[mid] > arr[right]) {
+      left = mid + 1;
+    } else if (arr[mid] < arr[right]) {
       right = mid;
-    }
-    else {
+    } else {
       right--;
     }
   }
@@ -2481,22 +2457,20 @@ function minRotateArrWithDuplicate(arr){
 // console.log("Find Minimum in the sorted rotated array with duplicates", minRotateArrWithDuplicate([2, 2, 2, 0, 1]));
 // console.log("Find Minimum in the sorted rotated array with duplicates", minRotateArrWithDuplicate([3, 3, 1, 3]));
 
-
-
 // 89. Find the number of rotations in a sorted array.
 
-function findTheCountOfRotations(arr){
+function findTheCountOfRotations(arr) {
   let n = arr.length;
   let left = 0;
   let right = n - 1;
 
-  while(left < right){
-    let mid = left + Math.floor((right - left) /2);
+  while (left < right) {
+    let mid = left + Math.floor((right - left) / 2);
 
-    if(arr[mid] > arr[right]){
-        left = mid +1
-    }else if(arr[mid] < arr[right]){
-       right =  mid
+    if (arr[mid] > arr[right]) {
+      left = mid + 1;
+    } else if (arr[mid] < arr[right]) {
+      right = mid;
     }
   }
 
@@ -2506,33 +2480,32 @@ function findTheCountOfRotations(arr){
 // console.log("Count of rotation in the sorted array", findTheCountOfRotations([4, 5, 6, 7, 0, 1, 2]));
 // console.log("Count of rotation in the sorted array", findTheCountOfRotations([1, 2, 3, 4, 5]));
 
-
 // 90. Find a single element in a sorted array.
 
-function findSingleElem(arr){
+function findSingleElem(arr) {
   let res = arr[0];
 
   let n = arr.length;
 
-  for(let i =1; i < n; i++){
+  for (let i = 1; i < n; i++) {
     res ^= arr[i];
   }
 
   return res;
 }
 
-function findSingleElem02(arr){
+function findSingleElem02(arr) {
   let n = arr.length;
   let left = 0;
   let right = n - 1;
 
-  while(left < right){
-    let mid = left + Math.floor((right-left)/2);
+  while (left < right) {
+    let mid = left + Math.floor((right - left) / 2);
     mid = mid - (mid % 2);
 
-    if(arr[mid] == arr[mid+1]){
-      left = mid+2
-    }else if(arr[mid] !== arr[mid+1]){
+    if (arr[mid] == arr[mid + 1]) {
+      left = mid + 2;
+    } else if (arr[mid] !== arr[mid + 1]) {
       right = mid;
     }
   }
@@ -2541,26 +2514,24 @@ function findSingleElem02(arr){
 // console.log("Find Single Element", findSingleElem([1, 1, 2, 2, 3]));
 // console.log("Find Single Element", findSingleElem02([1, 1, 2, 2, 3]));
 
-
-function findKthMinEleminBST(A,B){
+function findKthMinEleminBST(A, B) {
   let ans = -1;
-  let index =  1;
+  let index = 1;
 
-  function inOrder(A){
-    if(A == null || ans !== -1) return;
+  function inOrder(A) {
+    if (A == null || ans !== -1) return;
 
     inOrder(A.left);
 
-    if(B === index){
-       ans = A.data;
-       index++;
-       return
-    }else{
+    if (B === index) {
+      ans = A.data;
+      index++;
+      return;
+    } else {
       index++;
     }
 
     inOrder(A.right);
-
   }
 
   inOrder(A);
@@ -2568,14 +2539,13 @@ function findKthMinEleminBST(A,B){
   return ans;
 }
 
+// path sum
 
-// path sum 
+function hasPathSum(A, B) {
+  if (A == null) return 0;
 
-function hasPathSum(A,B){
-  if(A == null ) return 0;
-
-  if(A.left == null && A.right == null){
-    return A.data == B ? 1 : 0
+  if (A.left == null && A.right == null) {
+    return A.data == B ? 1 : 0;
   }
 
   let remaining = A.data - B;
@@ -2583,31 +2553,123 @@ function hasPathSum(A,B){
   let left = hasPathSum(A.left, remaining);
   let right = hasPathSum(A.right, remaining);
 
-  return left || right ? 1 : 0
+  return left || right ? 1 : 0;
 }
 
 // 92. Search in a nearly sorted array.
 
-function findElemInNearlySortedArr(arr,k){
+function findElemInNearlySortedArr(arr, k) {
   let n = arr.length;
   let left = 0;
   let right = n - 1;
 
-  while(left < right){
-    let mid = left + Math.floor((right - left)/2);
+  while (left < right) {
+    let mid = left + Math.floor((right - left) / 2);
 
-    if(arr[mid] == k){
-      return mid
-    }else if(arr[mid-1] == k){
+    if (arr[mid] == k) {
+      return mid;
+    } else if (arr[mid - 1] == k) {
       return mid - 1;
-    }else if(arr[mid+1] == k){
+    } else if (arr[mid + 1] == k) {
       return mid + 1;
-    }else if(arr[mid] > k){
+    } else if (arr[mid] > k) {
       right = mid - 2;
-    }else{
-        left = mid + 2;
+    } else {
+      left = mid + 2;
     }
   }
 }
 
-console.log("find the element in the nearly sorted array", findElemInNearlySortedArr([10, 3, 40, 20, 50, 80, 70], 40));
+console.log(
+  "find the element in the nearly sorted array",
+  findElemInNearlySortedArr([10, 3, 40, 20, 50, 80, 70], 40),
+);
+
+// nested recursive structure of comment part
+
+function createCmtArr(arr) {
+  let res = [];
+  let mapArr = new Map();
+
+  for (const elem of arr) {
+    mapArr.set(elem.id, { ...elem, replies: [] });
+  }
+
+  for (const elem of arr) {
+    let currElem = mapArr.get(elem.id);
+
+    if (currElem.parentId == null) {
+      res.push(currElem);
+    } else {
+      let parentElem = mapArr.get(currElem.parentId);
+      if (parentElem) {
+        parentElem.replies.push(currElem);
+      }
+    }
+  }
+
+  return res;
+}
+
+const comments = [
+  {
+    id: "c1",
+    parentId: null,
+    user: {
+      id: "u1",
+      name: "John",
+    },
+    text: "This is a great post!",
+    likesCount: 10,
+    createdAt: "2026-12-26T10:00:00Z",
+  },
+  {
+    id: "c2",
+    parentId: "c1",
+    user: {
+      id: "u2",
+      name: "Mike",
+    },
+    text: "Absolutely agree!",
+    likesCount: 5,
+    createdAt: "2026-12-26T10:05:00Z",
+  },
+  {
+    id: "c3",
+    parentId: "c1",
+    user: {
+      id: "u3",
+      name: "Sarah",
+    },
+    text: "Thanks for sharing!",
+    likesCount: 3,
+    createdAt: "2026-12-26T10:10:00Z",
+  },
+  {
+    id: "c4",
+    parentId: "c2",
+    user: {
+      id: "u4",
+      name: "David",
+    },
+    text: "I agree with Mike.",
+    likesCount: 2,
+    createdAt: "2026-12-26T10:15:00Z",
+  },
+  {
+    id: "c5",
+    parentId: null,
+    user: {
+      id: "u5",
+      name: "Alex",
+    },
+    text: "Interesting discussion!",
+    likesCount: 7,
+    createdAt: "2026-12-26T10:20:00Z",
+  },
+];
+
+console.log(
+  "Nested Parent Child Relationship",
+  JSON.stringify(createCmtArr(comments)),
+);
