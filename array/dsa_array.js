@@ -2669,7 +2669,33 @@ const comments = [
   },
 ];
 
-console.log(
-  "Nested Parent Child Relationship",
-  JSON.stringify(createCmtArr(comments)),
-);
+// console.log(
+//   "Nested Parent Child Relationship",
+//   JSON.stringify(createCmtArr(comments)),
+// );
+
+
+
+// two sum practice
+
+function twoSum(arr,k){
+  let n = arr.length;
+
+  let res = [];
+  for(let i = 0; i < n; i++){
+    let sum = 0;
+    for(let j = i+1; j < n; j++){
+      // if(i == j) continue;
+      sum = arr[i] + arr[j];
+      if(sum == k){
+        res.push([arr[i], arr[j]]);
+      }
+      console.log(arr[i], arr[j]);
+
+     }
+  }
+
+  return res;
+}
+
+console.log("Two sum :: brute force approach", twoSum([2,7,11,15,2],9));
