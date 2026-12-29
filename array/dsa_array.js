@@ -2684,12 +2684,13 @@ function twoSum(arr,k){
   let res = [];
   for(let i = 0; i < n; i++){
     let sum = 0;
-    for(let j = i+1; j < n; j++){
+    // for(let j = i+1; j < n; j++){
+    for(let j = 0; j < n; j++){
       // if(i == j) continue;
-      sum = arr[i] + arr[j];
-      if(sum == k){
-        res.push([arr[i], arr[j]]);
-      }
+      // sum = arr[i] + arr[j];
+      // if(sum == k){
+      //   res.push([arr[i], arr[j]]);
+      // }
       console.log(arr[i], arr[j]);
 
      }
@@ -2698,4 +2699,24 @@ function twoSum(arr,k){
   return res;
 }
 
-console.log("Two sum :: brute force approach", twoSum([2,7,11,15,2],9));
+// console.log("Two sum :: brute force approach", twoSum([2,7,11,15,3],9));
+
+function twoSumSortedArr(arr,k){
+  let n = arr.length;
+  let left = 0;
+  let right = n - 1;
+  let sum = 0;
+
+  while(left < right){
+      sum = arr[left] + arr[right];
+      if(sum == k){
+        return [left, right];
+      }else if(sum < k){
+        left++;
+      }else if(sum > k){
+        right--;
+      }
+  }
+}
+
+console.log("Two sum :: brute force approach", twoSumSortedArr([2,7,11,15],9));
