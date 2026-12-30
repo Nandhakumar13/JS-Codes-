@@ -2691,7 +2691,7 @@ function twoSum(arr,k){
       // if(sum == k){
       //   res.push([arr[i], arr[j]]);
       // }
-      console.log(arr[i], arr[j]);
+      // console.log(arr[i], arr[j]);
 
      }
   }
@@ -2719,4 +2719,26 @@ function twoSumSortedArr(arr,k){
   }
 }
 
-console.log("Two sum :: brute force approach", twoSumSortedArr([2,7,11,15],9));
+// console.log("Two sum :: brute force approach", twoSumSortedArr([2,7,11,15],9));
+
+
+// 93. Find the square root of a number using binary search.
+
+function sqrRoot(n){
+  let left = 0;
+  let right = n;
+
+  while(left < right){
+    let mid = left + Math.floor((right - left) / 2);
+
+    if(mid * mid == n){
+      return mid
+    }else if(mid * mid < n){
+      left = mid + 1
+    }else{
+      right = mid - 1;
+    }
+  }
+}
+
+console.log("find the sqr root of given number", sqrRoot(25));
