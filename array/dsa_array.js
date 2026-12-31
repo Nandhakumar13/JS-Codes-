@@ -2725,20 +2725,30 @@ function twoSumSortedArr(arr,k){
 // 93. Find the square root of a number using binary search.
 
 function sqrRoot(n){
+  if(n == 1) return 1;
+  if(n == 0) return 0;
   let left = 0;
   let right = n;
-
-  while(left < right){
+  let ans = 0;
+  while(left <= right){
     let mid = left + Math.floor((right - left) / 2);
 
-    if(mid * mid == n){
-      return mid
-    }else if(mid * mid < n){
+    if(mid * mid < n){
       left = mid + 1
-    }else{
+      ans = mid;
+    }else if(mid * mid > n){
       right = mid - 1;
+    }else{
+      return mid
     }
+
   }
+  return ans;
 }
 
 console.log("find the sqr root of given number", sqrRoot(25));
+console.log("find the sqr root of given number", sqrRoot(30));
+console.log("find the sqr root of given number", sqrRoot(36));
+console.log("find the sqr root of given number", sqrRoot(1));
+console.log("find the sqr root of given number", sqrRoot(0));
+console.log("find the sqr root of given number", sqrRoot(16));
