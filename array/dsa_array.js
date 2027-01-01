@@ -2728,7 +2728,11 @@ function sqrRoot(n){
   if(n == 1) return 1;
   if(n == 0) return 0;
   let left = 0;
-  let right = n;
+  // let right = n;
+
+  // optimizing the boundary
+  // let right = n <= 1 ? 1 : Math.floor(n/2);
+  let right = Math.max(1, Math.floor(n/2));
   let ans = 0;
   while(left <= right){
     let mid = left + Math.floor((right - left) / 2);
