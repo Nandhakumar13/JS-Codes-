@@ -2776,7 +2776,22 @@ function canAllocate(arr, m, maxPages){
       ans++;
     }
   }
-  return ans;
+  return ans <= m ? true : false;
 }
 
-console.log("Allocate minimum number of pages :: Brute Force", canAllocate([12, 34, 67, 90],2,113));
+function minimumNumPages(arr,m){
+  if (m > arr.length) return -1;
+  let min  = Math.max(...arr);
+  let max = arr.reduce((a,b) => a+b, 0);
+
+  for(let i = min; i <=max ; i++){
+    if(canAllocate(arr,m,i)){
+      return i;
+    }
+  }
+
+  return -1;
+}
+
+// console.log("Allocate minimum number of pages :: Brute Force", canAllocate([12, 34, 67, 90],2,113));
+console.log("Allocate minimum number of pages :: Brute Force", minimumNumPages([12, 34, 67, 90],2));
