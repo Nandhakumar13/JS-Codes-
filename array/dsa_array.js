@@ -2580,10 +2580,10 @@ function findElemInNearlySortedArr(arr, k) {
   }
 }
 
-console.log(
-  "find the element in the nearly sorted array",
-  findElemInNearlySortedArr([10, 3, 40, 20, 50, 80, 70], 40),
-);
+// console.log(
+//   "find the element in the nearly sorted array",
+//   findElemInNearlySortedArr([10, 3, 40, 20, 50, 80, 70], 40),
+// );
 
 // nested recursive structure of comment part
 
@@ -2750,9 +2750,33 @@ function sqrRoot(n){
   return ans;
 }
 
-console.log("find the sqr root of given number", sqrRoot(25));
-console.log("find the sqr root of given number", sqrRoot(30));
-console.log("find the sqr root of given number", sqrRoot(36));
-console.log("find the sqr root of given number", sqrRoot(1));
-console.log("find the sqr root of given number", sqrRoot(0));
-console.log("find the sqr root of given number", sqrRoot(16));
+// console.log("find the sqr root of given number", sqrRoot(25));
+// console.log("find the sqr root of given number", sqrRoot(30));
+// console.log("find the sqr root of given number", sqrRoot(36));
+// console.log("find the sqr root of given number", sqrRoot(1));
+// console.log("find the sqr root of given number", sqrRoot(0));
+// console.log("find the sqr root of given number", sqrRoot(16));
+
+
+// 94. Allocate minimum number of pages.
+
+// brute force approah
+
+function canAllocate(arr, m, maxPages){
+  // let idx = 0;
+  let sum = 0;
+  let ans = 1;
+  
+  for(const elem of arr){
+    if(sum +elem  <= maxPages){
+      sum+= elem;
+      // ans = Math.max(ans,sum);
+    }else{
+      sum = elem;
+      ans++;
+    }
+  }
+  return ans;
+}
+
+console.log("Allocate minimum number of pages :: Brute Force", canAllocate([12, 34, 67, 90],2,113));
